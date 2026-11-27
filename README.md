@@ -2,13 +2,24 @@
 
 <h1 align="center">QR Forge</h1>
 
-<p align="center"><b>Create, style and scan QR codes on Android, completely offline.</b></p>
+<p align="center"><b>Create, style and scan QR codes on Android, with your privacy and your data fully protected.</b></p>
 
 <p align="center"><a href="https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-arm64-v8a.apk"><b>⬇ Download QR-Forge-arm64-v8a.apk</b></a><br>Android 11+ · 18 MB</p>
 
 ---
 
-QR Forge turns a link or any text into a QR code the moment you type it. You can make it look the way you want, save or share it as an image, and scan other QR codes with your camera. Everything happens on your phone: the app has **no internet permission**, no ads and no tracking.
+Most QR code apps and websites send what you type to their servers, show ads, track you, or put their own redirect link inside your code. QR Forge does none of that. It turns a link, text or Wi-Fi network into a QR code right on your phone, lets you style it, and scans other codes, and your data never leaves your device.
+
+## Privacy and data security
+
+- **No internet access.** The app does not have Android's internet permission, so it physically cannot send anything anywhere. Not your links, not your Wi-Fi passwords, nothing.
+- **No account, no ads, no analytics, no trackers.** No crash-reporting or advertising SDKs are included.
+- **Your data stays on your phone.** History, settings and logos are kept in the app's private storage, which other apps cannot read. They are also excluded from Google cloud backups and device-to-device transfers.
+- **Your QR is really yours.** The code contains exactly the link or text you entered. There is no "dynamic QR" redirect server in between that could see who scans it, count scans or change where it points.
+- **Minimal permissions.** The only permission is the camera, requested the first time you open the scanner. Logos are picked with Android's system picker, so the app only sees the one image you choose, and saving to the gallery needs no storage permission.
+- **Careful with secrets.** Wi-Fi passwords are hidden by default and never shown in the history list. The clipboard is read only when you tap *Paste*.
+- **You stay in control.** History can be switched off or deleted with one tap.
+- **Open source.** Anyone can read the code and check that it does exactly what is described here.
 
 ## What you can do
 
@@ -35,8 +46,5 @@ QR Forge turns a link or any text into a QR code the moment you type it. You can
 - English and Turkish, chosen on first launch
 - Light and dark theme that follows your phone
 - Share the app itself with friends, even without internet (Quick Share / Bluetooth)
-
-## Privacy
-QR Forge cannot connect to the internet: the `INTERNET` permission is not in the app. The only permission it asks for is the camera, and only when you open the scanner. Your links, Wi-Fi passwords, logos and history never leave your device.
 
 License: MIT

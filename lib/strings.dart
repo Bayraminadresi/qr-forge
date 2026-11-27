@@ -189,8 +189,32 @@ class S {
   static String get tour3Text => _t(
       'Turn your Wi-Fi details into a QR guests can join with one tap. Scan QR codes with the icon at the top right.',
       'Wi-Fi bilgilerinden misafirlerin tek dokunuşla bağlanacağı bir QR yap. Sağ üstteki simgeyle QR kodları tara.');
-  static String get tour4Title => _t('Save, share, stay private', 'Kaydet, paylaş, gizli kalsın');
+  static String get tour4Title => _t('Save and share', 'Kaydet ve paylaş');
   static String get tour4Text => _t(
-      'Save or share as PNG, JPG or SVG. The app has no internet permission; everything stays on your device.',
-      'PNG, JPG veya SVG olarak kaydet ya da paylaş. Uygulamanın internet izni yok; her şey cihazında kalır.');
+      'Save as PNG, JPG or SVG to your gallery, or share it straight to any app. Your history keeps the codes you made.',
+      'PNG, JPG veya SVG olarak galerine kaydet ya da doğrudan bir uygulamaya paylaş. Yaptığın kodlar geçmişte durur.');
+
+  // Privacy page of the tour
+  static String get privacyTitle => _t('Your data stays yours', 'Verilerin sende kalır');
+  static String get privacyIntro => _t(
+      'QR Forge is built to protect your privacy and your data.',
+      'QR Forge, gizliliğini ve verilerini korumak için tasarlandı.');
+  static String get privacyNoInternet => _t(
+      'No internet access. The app has no internet permission, so it cannot send anything anywhere.',
+      'İnternet erişimi yok. Uygulamanın internet izni yok; hiçbir yere veri gönderemez.');
+  static String get privacyNoTracking => _t(
+      'No account, no ads, no analytics, no trackers.',
+      'Hesap yok, reklam yok, analitik yok, takip yok.');
+  static String get privacyLocal => _t(
+      'Links, Wi-Fi passwords, logos and history stay in the app\'s private storage and are left out of cloud backups.',
+      'Linkler, Wi-Fi şifreleri, logolar ve geçmiş uygulamanın özel alanında kalır; bulut yedeklerine dahil edilmez.');
+  static String get privacyDirect => _t(
+      'Your QR contains exactly your link. No redirect server sees or counts the scans.',
+      'QR kodun doğrudan senin linkini içerir. Taramaları gören ya da sayan bir yönlendirme sunucusu yok.');
+  static String get privacyPermissions => _t(
+      'Only one permission: the camera, and only when you open the scanner.',
+      'Tek izin: kamera, o da yalnız tarayıcıyı açtığında.');
+  static String get privacyOpenSource => _t(
+      'Open source, so anyone can check what the app does.',
+      'Açık kaynak; uygulamanın ne yaptığını herkes kontrol edebilir.');
 }

@@ -32,8 +32,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pages = PageController();
   int _index = 0;
 
-  /// Page 0 is the language choice, pages 1–4 are the tour.
-  static const int _count = 5;
+  /// Page 0 is the language choice, pages 1–4 are the tour, page 5 is privacy.
+  static const int _count = 6;
 
   @override
   void dispose() {
@@ -182,7 +182,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onPageChanged: (i) => setState(() => _index = i),
                 itemBuilder: (context, i) => i == 0
                     ? _languagePage(theme, scheme)
-                    : _tourPage(i - 1, theme, scheme, titles, texts),
+                    : i == _count - 1
+                        ? _privacyPage(theme, scheme)
+                        : _tourPage(i - 1, theme, scheme, titles, texts),
               ),
             ),
             Padding(
@@ -212,6 +214,61 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// Last tour page: what the app does to keep data private.
+  Widget _privacyPage(ThemeData theme, ColorScheme scheme) {
+    final points = <(IconData, String)>[
+      (Icons.wifi_off, S.privacyNoInternet),
+      (Icons.block, S.privacyNoTracking),
+      (Icons.lock_outline, S.privacyLocal),
+      (Icons.link, S.privacyDirect),
+      (Icons.photo_camera_outlined, S.privacyPermissions),
+      (Icons.code, S.privacyOpenSource),
+    ];
+    return SingleChildScrollView(
+      padding: EdgeInsets.symmetric(horizontal: 28, vertical: 8),
+      child: Column(
+        children: [
+          _iconBubble(
+            Icons.verified_user_outlined,
+            scheme.primaryContainer,
+            scheme.onPrimaryContainer,
+          ),
+          SizedBox(height: 16),
+          Text(
+            S.privacyTitle,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall,
+          ),
+          SizedBox(height: 8),
+          Text(
+            S.privacyIntro,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          SizedBox(height: 16),
+          Card.filled(
+            margin: EdgeInsets.zero,
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Column(
+                children: [
+                  for (final (icon, text) in points)
+                    ListTile(
+                      dense: true,
+                      leading: Icon(icon, color: scheme.primary),
+                      title: Text(text, style: theme.textTheme.bodyMedium),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
