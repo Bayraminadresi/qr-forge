@@ -7,6 +7,7 @@ import 'services/logo_store.dart';
 import 'services/settings_service.dart';
 import 'state/editor_state.dart';
 import 'strings.dart';
+import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,17 +47,8 @@ class QrForgeApp extends StatelessWidget {
       title: S.appName,
       debugShowCheckedModeBanner: false,
       themeMode: mode,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.indigo,
-          brightness: Brightness.dark,
-        ),
-      ),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
       home: settings.onboardingDone
           ? _home()
           : Builder(
