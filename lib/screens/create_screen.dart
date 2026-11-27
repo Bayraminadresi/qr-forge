@@ -242,7 +242,21 @@ class _CreateScreenState extends State<CreateScreen> {
                     ),
                   ],
                   const SizedBox(height: 16),
-                  Text(S.exportSizeLabel, style: theme.textTheme.titleSmall),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          S.exportSizeLabel,
+                          style: theme.textTheme.titleSmall,
+                        ),
+                      ),
+                      Chip(
+                        avatar: const Icon(Icons.image_outlined, size: 18),
+                        label: const Text(S.fileTypePng),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 8),
                   SegmentedButton<int>(
                     showSelectedIcon: false,
@@ -255,6 +269,13 @@ class _CreateScreenState extends State<CreateScreen> {
                       await widget.settings.setExportSize(v.first);
                       if (mounted) setState(() {});
                     },
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    S.fileInfo(widget.settings.exportSize),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   OutlinedButton.icon(
