@@ -9,7 +9,7 @@ class S {
   static String _t(String en, String tr) => lang == AppLang.tr ? tr : en;
 
   static const String appName = 'QR Forge';
-  static const String appVersion = '1.1.0';
+  static const String appVersion = '1.1.1';
   static const String githubUrl = 'https://github.com/Bayraminadresi/qr-forge';
   static const String galleryAlbum = 'QR Forge';
 

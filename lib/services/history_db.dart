@@ -73,11 +73,16 @@ class HistoryDb {
     }
   }
 
+  /// `%` and `_` typed by the user are matched literally, not as wildcards.
   Future<List<HistoryEntry>> getAll({String query = ''}) async {
+    final escaped = query
+        .replaceAll(r'\', r'\\')
+        .replaceAll('%', r'\%')
+        .replaceAll('_', r'\_');
     final rows = await _database.query(
       'history',
-      where: query.isEmpty ? null : 'text LIKE ?',
-      whereArgs: query.isEmpty ? null : ['%$query%'],
+      where: query.isEmpty ? null : r"text LIKE ? ESCAPE '\'",
+      whereArgs: query.isEmpty ? null : ['%$escaped%'],
       orderBy: 'created_at DESC',
     );
     return rows

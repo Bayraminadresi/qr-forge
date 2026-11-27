@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/qr_style.dart';
 import '../qr/qr_matrix.dart';
