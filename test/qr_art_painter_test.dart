@@ -5,7 +5,7 @@ import 'package:qr_atolye/models/qr_style.dart';
 import 'package:qr_atolye/qr/qr_art_painter.dart';
 import 'package:qr_atolye/qr/qr_matrix.dart';
 
-/// Her modülün merkez pikseli matristeki değerle eşleşmeli (göz dışı veri modülleri).
+/// The center pixel of every data module (outside the eyes) must match the matrix.
 Future<int> _mismatches(QrMatrix m, QrStyle style) async {
   const px = 10;
   final n = m.size;
@@ -24,17 +24,17 @@ Future<int> _mismatches(QrMatrix m, QrStyle style) async {
       final x = (4 + c) * px + px ~/ 2;
       final y = (4 + r) * px + px ~/ 2;
       if (isEye(r, c)) {
-        // Göz merkezi (3,3) her stilde koyu olmalı.
+        // Eye center (3,3) must be dark in every style.
         final lr = r < 7 ? r : r - (n - 7);
         final lc = c < 7 ? c : c - (n - 7);
         if (lr == 3 && lc == 3 && !darkAt(x, y)) bad++;
-        if ((lr == 1 || lr == 5) && lc == 3 && darkAt(x, y)) bad++; // delik
+        if ((lr == 1 || lr == 5) && lc == 3 && darkAt(x, y)) bad++; // hole
         continue;
       }
       if (darkAt(x, y) != m.isDark(r, c)) bad++;
     }
   }
-  // Quiet zone açık olmalı.
+  // Quiet zone must be light.
   if (darkAt(px, px)) bad++;
   img.dispose();
   return bad;
@@ -44,7 +44,7 @@ void main() {
   final m = QrMatrix.build('https://example.com', hasLogo: false);
   for (final p in DataPattern.values) {
     for (final e in EyeStyle.values) {
-      test('desen ${p.name} + göz ${e.name} modül merkezleri doğru', () async {
+      test('pattern ${p.name} + eye ${e.name}: module centers are correct', () async {
         final style = QrStyle.defaults.copyWith(pattern: p, eye: e);
         expect(await _mismatches(m, style), 0);
       });

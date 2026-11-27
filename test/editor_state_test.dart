@@ -13,7 +13,7 @@ void main() {
     await settings.load();
   });
 
-  test('setText matris üretir, boş metin null yapar', () {
+  test('setText builds a matrix, empty text clears it', () {
     final e = EditorState(settings);
     expect(e.matrix, isNull);
     e.setText('abc');
@@ -24,14 +24,14 @@ void main() {
     expect(e.tooLong, isFalse);
   });
 
-  test('çok uzun metin tooLong', () {
+  test('very long text sets tooLong', () {
     final e = EditorState(settings);
     e.setText('a' * 3000);
     expect(e.matrix, isNull);
     expect(e.tooLong, isTrue);
   });
 
-  test('resetStyle ayarlardaki varsayılana döner', () async {
+  test('resetStyle returns to the default from settings', () async {
     final custom = QrStyle.defaults.copyWith(pattern: DataPattern.dots);
     await settings.setDefaultStyle(custom);
     final e = EditorState(settings);

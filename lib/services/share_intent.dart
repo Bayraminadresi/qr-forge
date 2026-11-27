@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 
-/// Başka uygulamanın "Paylaş" menüsünden gelen metni alır.
+/// Receives text sent from another app's "Share" menu.
 class ShareIntent {
   static const MethodChannel _channel = MethodChannel('qr_atolye/share');
 
@@ -16,9 +16,9 @@ class ShareIntent {
       final initial = await _channel.invokeMethod<String>('getInitialText');
       if (initial != null && initial.isNotEmpty) onText(initial);
     } on PlatformException {
-      // yok say
+      // ignore
     } on MissingPluginException {
-      // yok say
+      // ignore
     }
   }
 }

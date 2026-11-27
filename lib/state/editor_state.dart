@@ -53,7 +53,7 @@ class EditorState extends ChangeNotifier {
     _rebuild();
   }
 
-  /// Geçmiş kaydını editöre yükler; logo dosyası yoksa logo atlanır.
+  /// Loads a history entry into the editor; the logo is skipped if its file is missing.
   Future<void> loadEntry(HistoryEntry e) async {
     text = e.text;
     style = e.style;

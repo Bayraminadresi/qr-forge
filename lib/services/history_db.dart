@@ -43,7 +43,7 @@ class HistoryDb {
     );
   }
 
-  /// Aynı text + style_json + logo_path varsa yalnız created_at güncellenir.
+  /// If the same text + style_json + logo_path exists, only created_at is updated.
   Future<void> upsert(String text, QrStyle style, String? logoPath) async {
     final styleJson = style.toJsonString();
     final now = DateTime.now().millisecondsSinceEpoch;

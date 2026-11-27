@@ -1,29 +1,31 @@
 # QR Atölye
 
-Linki (veya metni) anında, **tamamen cihazda** QR koda çeviren Android uygulaması. Desen, köşe stili, renk ve ortaya logo ile özelleştirilir; PNG olarak galeriye kaydedilir veya paylaşılır.
+An Android app that turns a link (or any text) into a QR code instantly and **entirely on the device**. Customize the data pattern, corner (eye) style, colors and an optional center logo, then save it to the gallery as a PNG or share it.
 
-> Ekran görüntüsü: _(eklenecek)_
+> Screenshots: _(coming soon)_
 
-## Özellikler
-- Yazarken anında QR üretimi, ağ isteği yok
-- Panodan yapıştırma ve başka uygulamadan **Paylaş → QR Atölye**
-- 4 veri deseni (Kare, Yuvarlak, Nokta, Akıcı), 3 köşe stili (Kare, Yuvarlatılmış, Daire)
-- Ön/arka plan rengi (16 renk + hex), düşük kontrast ve ters renk uyarısı
-- Ortaya logo (logo eklenince hata düzeltme seviyesi otomatik H)
-- 512 / 1024 / 2048 px PNG kaydetme ve paylaşma
-- Cihazda geçmiş (aranabilir, kapatılabilir, silinebilir)
+## Features
+- Instant QR generation as you type, with no network requests
+- Paste from the clipboard, or send a link from any app via **Share → QR Atölye**
+- 4 data patterns (Square, Rounded, Dots, Fluid) and 3 eye styles (Square, Rounded, Circle)
+- Foreground/background colors (16-color palette + hex input) with low-contrast and inverted-color warnings
+- Center logo (error correction automatically switches to level H when a logo is added)
+- Save or share as a 512 / 1024 / 2048 px PNG
+- On-device history (searchable, can be turned off and cleared)
 
-## Gizlilik: İnternet izni yok
-Release APK'nın manifest'inde `android.permission.INTERNET` ve `android.permission.ACCESS_NETWORK_STATE` **bulunmaz**. Uygulama hiçbir ağ isteği yapamaz; reklam, analitik veya çökme raporlama SDK'sı yoktur. Linkler, geçmiş ve logolar yalnızca cihazda kalır.
+The app UI is in Turkish.
 
-### Kendin doğrula
-Android SDK `build-tools` içindeki `aapt` ile:
+## Privacy: no internet permission
+The release APK's manifest contains **neither** `android.permission.INTERNET` **nor** `android.permission.ACCESS_NETWORK_STATE`. The app cannot make any network request, and it ships no ads, analytics or crash-reporting SDKs. Your links, history and logos never leave the device.
+
+### Verify it yourself
+Using `aapt` from the Android SDK `build-tools`:
 
 ```
 aapt dump permissions app-release.apk
 ```
 
-Beklenen çıktı (INTERNET yok):
+Expected output (no INTERNET):
 
 ```
 package: com.qratolye.qr_atolye
@@ -31,20 +33,20 @@ permission: com.qratolye.qr_atolye.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 uses-permission: name='com.qratolye.qr_atolye.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
 ```
 
-(`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, Android'in uygulama içi yayınları korumak için otomatik eklediği, uygulamanın kendisine ait bir izindir.)
+(`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is an app-private permission that Android adds automatically to protect the app's internal broadcasts.)
 
-Projede bu kontrol tek komutla yapılır (Windows):
+The project runs this check with a single command (Windows):
 
 ```
 powershell -File tool\check_permissions.ps1
 ```
 
-Script release APK'yı derler, izinleri listeler; INTERNET veya ACCESS_NETWORK_STATE bulursa `FAIL`, yoksa `OK` yazar.
+The script builds the release APK and lists its permissions. It prints `FAIL` if INTERNET or ACCESS_NETWORK_STATE is present, otherwise `OK`.
 
-> Not: Flutter, geliştirme için INTERNET iznini yalnızca `src/debug` ve `src/profile` manifest'lerine ekler; bunlar release APK'ya girmez.
+> Note: Flutter adds the INTERNET permission only to the `src/debug` and `src/profile` manifests for development; those never end up in the release APK.
 
-## Derleme
-Gereksinimler: Flutter (stable), Android SDK. Minimum Android 11 (API 30).
+## Building
+Requirements: Flutter (stable) and the Android SDK. Minimum Android version: 11 (API 30).
 
 ```
 flutter pub get
@@ -52,10 +54,10 @@ flutter test
 flutter build apk --release
 ```
 
-APK: `build/app/outputs/flutter-apk/app-release.apk`
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
 
-## Kullanılan paketler
-`qr` (QR matrisi), `sqflite`, `path`, `path_provider`, `shared_preferences`, `image_picker`, `gal`, `share_plus`. QR çizimi uygulamanın kendi `CustomPainter`'ı ile yapılır.
+## Packages used
+`qr` (QR matrix), `sqflite`, `path`, `path_provider`, `shared_preferences`, `image_picker`, `gal`, `share_plus`. QR rendering is done by the app's own `CustomPainter`.
 
-## Lisans
-MIT — bkz. [LICENSE](LICENSE).
+## License
+MIT. See [LICENSE](LICENSE).

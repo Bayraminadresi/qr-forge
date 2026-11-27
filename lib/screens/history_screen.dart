@@ -207,7 +207,7 @@ class HistoryScreenState extends State<HistoryScreen> {
   }
 }
 
-/// Kayıttan yeniden çizilen 56px küçük resim.
+/// 56px thumbnail redrawn from the stored entry.
 class _Thumb extends StatefulWidget {
   final HistoryEntry entry;
 

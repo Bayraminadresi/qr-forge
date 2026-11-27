@@ -63,7 +63,7 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
 
   static final RegExp _hexRe = RegExp(r'^[0-9A-Fa-f]{6}$');
 
-  /// Dışarıdan (palet, şablon, sıfırla) gelen renk değişikliğini hex alanına yansıtır.
+  /// Mirrors color changes from outside (palette, template, reset) into the hex fields.
   void _syncHex() {
     final fg = _hex(editor.style.fg);
     final bg = _hex(editor.style.bg);

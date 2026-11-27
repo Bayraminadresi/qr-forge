@@ -1,15 +1,15 @@
-/// Tüm Türkçe arayüz metinleri.
+/// All user-facing UI strings (the app UI is Turkish).
 class S {
   static const String appName = 'QR Atölye';
   static const String appVersion = '1.0.0';
   static const String githubUrl = 'https://github.com/Bayraminadresi/qr_atolye';
 
-  // Sekmeler
+  // Tabs
   static const String tabCreate = 'Oluştur';
   static const String tabHistory = 'Geçmiş';
   static const String tabSettings = 'Ayarlar';
 
-  // Oluştur
+  // Create screen
   static const String inputHint = 'Linki yapıştır veya metin yaz';
   static const String paste = 'Yapıştır';
   static const String clear = 'Temizle';
@@ -27,7 +27,7 @@ class S {
   static const String warnInverted =
       'Ters renk: ön plan arka plandan açık. Bazı okuyucular ters QR kodu okuyamaz.';
 
-  // Stil paneli
+  // Style sheet
   static const String templates = 'Şablonlar';
   static const String pattern = 'Desen';
   static const String eye = 'Köşe';
@@ -48,7 +48,7 @@ class S {
   static const String eyeRounded = 'Yuvarlatılmış';
   static const String eyeCircle = 'Daire';
 
-  // Geçmiş
+  // History
   static const String searchHint = 'Geçmişte ara';
   static const String clearAll = 'Tümünü temizle';
   static const String clearAllConfirm =
@@ -60,7 +60,7 @@ class S {
   static const String noResults = 'Sonuç yok';
   static const String historyCleared = 'Geçmiş silindi';
 
-  // Ayarlar
+  // Settings
   static const String exportSize = 'Kayıt boyutu (px)';
   static const String keepHistory = 'Geçmişi tut';
   static const String keepHistorySub = 'Kapalıyken yeni QR kodlar geçmişe eklenmez';

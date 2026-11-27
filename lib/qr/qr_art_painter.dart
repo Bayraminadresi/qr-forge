@@ -6,8 +6,7 @@ import 'package:flutter/rendering.dart';
 import '../models/qr_style.dart';
 import 'qr_matrix.dart';
 
-/// Önizleme, stil kartları, geçmiş küçük resmi ve PNG dışa aktarma
-/// aynı painter'ı kullanır.
+/// Shared by the live preview, style cards, history thumbnails and PNG export.
 class QrArtPainter extends CustomPainter {
   final QrMatrix matrix;
   final QrStyle style;
@@ -20,7 +19,7 @@ class QrArtPainter extends CustomPainter {
     return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
   }
 
-  /// Akıcı desen komşu kontrolü: matris dışı ve göz alanları açık sayılır.
+  /// Neighbor check for the fluid pattern: outside the matrix and finder areas count as light.
   bool _darkData(int r, int c) {
     final n = matrix.size;
     if (r < 0 || c < 0 || r >= n || c >= n) return false;
@@ -41,7 +40,7 @@ class QrArtPainter extends CustomPainter {
       ..color = style.fg
       ..isAntiAlias = true;
 
-    // Veri modülleri
+    // Data modules
     final data = Path();
     for (var r = 0; r < n; r++) {
       for (var c = 0; c < n; c++) {
@@ -78,7 +77,7 @@ class QrArtPainter extends CustomPainter {
     }
     canvas.drawPath(data, fgPaint);
 
-    // Gözler
+    // Finder patterns (eyes)
     _drawEye(canvas, origin, origin, m, fgPaint);
     _drawEye(canvas, origin + (n - 7) * m, origin, m, fgPaint);
     _drawEye(canvas, origin, origin + (n - 7) * m, m, fgPaint);

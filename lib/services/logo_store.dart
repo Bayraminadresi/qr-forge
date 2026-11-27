@@ -16,7 +16,7 @@ class LogoStore {
     return dir;
   }
 
-  /// Galeriden görsel seçtirir, uygulama klasörüne kopyalar; iptalde null.
+  /// Lets the user pick an image from the gallery and copies it into app storage; null if cancelled.
   static Future<String?> pickAndCopy() async {
     final picked = await ImagePicker().pickImage(
       source: ImageSource.gallery,
@@ -52,7 +52,7 @@ class LogoStore {
     if (await f.exists()) await f.delete();
   }
 
-  /// logos/ içindeki, DB'de ve editörde referansı olmayan dosyaları siler.
+  /// Deletes files in logos/ that are referenced neither by the DB nor by the editor.
   static Future<void> cleanupOrphans(HistoryDb db, {String? keepPath}) async {
     final dir = await _logosDir();
     final used = await db.allLogoPaths();
