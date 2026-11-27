@@ -1,8 +1,8 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_atolye/models/qr_style.dart';
-import 'package:qr_atolye/qr/palette.dart';
-import 'package:qr_atolye/qr/templates.dart';
+import 'package:qr_forge/models/qr_style.dart';
+import 'package:qr_forge/qr/palette.dart';
+import 'package:qr_forge/qr/templates.dart';
 
 void main() {
   test('every template survives a JSON round trip', () {

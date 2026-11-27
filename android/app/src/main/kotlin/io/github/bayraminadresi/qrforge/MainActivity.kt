@@ -1,4 +1,4 @@
-package com.qratolye.qr_atolye
+package io.github.bayraminadresi.qrforge
 
 import android.app.Activity
 import android.content.Intent
@@ -23,7 +23,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         initialText = extractText(intent)
-        val ch = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "qr_atolye/share")
+        val ch = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "qr_forge/share")
         ch.setMethodCallHandler { call, result ->
             if (call.method == "getInitialText") {
                 result.success(initialText)
@@ -34,7 +34,7 @@ class MainActivity : FlutterActivity() {
         }
         channel = ch
 
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "qr_atolye/files")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "qr_forge/files")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "pngToJpg" -> {

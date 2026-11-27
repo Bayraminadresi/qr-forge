@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_atolye/qr/qr_matrix.dart';
+import 'package:qr_forge/qr/qr_matrix.dart';
 
 void main() {
   test('short link builds a matrix', () {

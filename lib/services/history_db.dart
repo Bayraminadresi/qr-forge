@@ -25,7 +25,7 @@ class HistoryDb {
   Database get _database => _db!;
 
   Future<void> open() async {
-    final path = p.join(await getDatabasesPath(), 'qr_atolye.db');
+    final path = p.join(await getDatabasesPath(), 'qr_forge.db');
     _db = await openDatabase(
       path,
       version: 1,

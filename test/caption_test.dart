@@ -1,11 +1,11 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_atolye/models/qr_style.dart';
-import 'package:qr_atolye/qr/qr_art_painter.dart';
-import 'package:qr_atolye/qr/qr_image_exporter.dart';
-import 'package:qr_atolye/qr/qr_matrix.dart';
-import 'package:qr_atolye/qr/qr_svg_exporter.dart';
+import 'package:qr_forge/models/qr_style.dart';
+import 'package:qr_forge/qr/qr_art_painter.dart';
+import 'package:qr_forge/qr/qr_image_exporter.dart';
+import 'package:qr_forge/qr/qr_matrix.dart';
+import 'package:qr_forge/qr/qr_svg_exporter.dart';
 
 void main() {
   final m = QrMatrix.build('https://example.com', hasLogo: false);

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_atolye/models/qr_style.dart';
-import 'package:qr_atolye/services/settings_service.dart';
-import 'package:qr_atolye/state/editor_state.dart';
+import 'package:qr_forge/models/qr_style.dart';
+import 'package:qr_forge/services/settings_service.dart';
+import 'package:qr_forge/state/editor_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

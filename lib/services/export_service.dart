@@ -28,7 +28,7 @@ class ExportFile {
 enum SaveResult { savedToGallery, savedToFile, cancelled, failed }
 
 class ExportService {
-  static const MethodChannel _files = MethodChannel('qr_atolye/files');
+  static const MethodChannel _files = MethodChannel('qr_forge/files');
 
   static String? _mimeForPath(String path) {
     switch (p.extension(path).toLowerCase()) {

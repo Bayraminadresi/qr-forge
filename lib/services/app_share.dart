@@ -9,7 +9,7 @@ import '../strings.dart';
 
 /// Sharing the app itself: as a link, or as the installed APK (works offline).
 class AppShare {
-  static const MethodChannel _channel = MethodChannel('qr_atolye/files');
+  static const MethodChannel _channel = MethodChannel('qr_forge/files');
 
   static Future<void> shareLink() async {
     await SharePlus.instance.share(ShareParams(text: S.shareAppText));

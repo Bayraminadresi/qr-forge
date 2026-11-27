@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.qratolye.qr_atolye"
+    namespace = "io.github.bayraminadresi.qrforge"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

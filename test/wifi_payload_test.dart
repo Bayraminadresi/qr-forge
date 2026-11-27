@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_atolye/qr/wifi_payload.dart';
+import 'package:qr_forge/qr/wifi_payload.dart';
 
 void main() {
   test('builds a WPA payload', () {

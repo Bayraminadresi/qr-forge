@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 
 /// Camera QR scanning via the bundled open-source ZXing scanner (no network).
 class QrScanner {
-  static const MethodChannel _channel = MethodChannel('qr_atolye/files');
+  static const MethodChannel _channel = MethodChannel('qr_forge/files');
 
   /// Returns the scanned text, or null if the user backed out.
   static Future<String?> scan({required String prompt}) async {

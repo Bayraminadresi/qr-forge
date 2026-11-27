@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_atolye/qr/contrast.dart';
+import 'package:qr_forge/qr/contrast.dart';
 
 void main() {
   const black = Color(0xFF000000);

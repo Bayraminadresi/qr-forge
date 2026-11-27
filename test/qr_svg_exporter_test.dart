@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_atolye/models/export_format.dart';
-import 'package:qr_atolye/models/qr_style.dart';
-import 'package:qr_atolye/qr/qr_matrix.dart';
-import 'package:qr_atolye/qr/qr_svg_exporter.dart';
+import 'package:qr_forge/models/export_format.dart';
+import 'package:qr_forge/models/qr_style.dart';
+import 'package:qr_forge/qr/qr_matrix.dart';
+import 'package:qr_forge/qr/qr_svg_exporter.dart';
 
 void main() {
   final m = QrMatrix.build('https://example.com', hasLogo: false);

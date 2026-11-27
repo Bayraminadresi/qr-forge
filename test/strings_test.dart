@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_atolye/qr/templates.dart';
-import 'package:qr_atolye/qr/wifi_payload.dart';
-import 'package:qr_atolye/services/settings_service.dart';
-import 'package:qr_atolye/strings.dart';
+import 'package:qr_forge/qr/templates.dart';
+import 'package:qr_forge/qr/wifi_payload.dart';
+import 'package:qr_forge/services/settings_service.dart';
+import 'package:qr_forge/strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

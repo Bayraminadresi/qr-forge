@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 
 /// Receives text sent from another app's "Share" menu.
 class ShareIntent {
-  static const MethodChannel _channel = MethodChannel('qr_atolye/share');
+  static const MethodChannel _channel = MethodChannel('qr_forge/share');
 
   static Future<void> init(void Function(String text) onText) async {
     _channel.setMethodCallHandler((call) async {
