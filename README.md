@@ -39,12 +39,4 @@ QR Forge turns a link or any text into a QR code the moment you type it. You can
 ## Privacy
 QR Forge cannot connect to the internet: the `INTERNET` permission is not in the app. The only permission it asks for is the camera, and only when you open the scanner. Your links, Wi-Fi passwords, logos and history never leave your device.
 
-## Build from source
-Flutter (stable) and the Android SDK are required.
-
-```
-flutter pub get
-flutter build apk --release --split-per-abi
-```
-
 License: MIT
