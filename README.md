@@ -8,16 +8,9 @@ An Android app that turns a link (or any text) into a QR code instantly and **en
 
 ## Download
 
-Get the APK from the [latest release](https://github.com/Bayraminadresi/qr-forge/releases/latest):
+**[⬇ QR-Forge-arm64-v8a.apk](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-arm64-v8a.apk)** (~18 MB) from the [latest release](https://github.com/Bayraminadresi/qr-forge/releases/latest).
 
-| APK | For | Size |
-|---|---|---|
-| [**QR-Forge-arm64-v8a.apk**](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-arm64-v8a.apk) | Almost every phone from the last ~8 years (**pick this one if unsure**) | ~18 MB |
-| [QR-Forge-armeabi-v7a.apk](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-armeabi-v7a.apk) | Older 32-bit phones | ~16 MB |
-| [QR-Forge-universal.apk](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-universal.apk) | Any device (all architectures in one file) | ~50 MB |
-| [QR-Forge-x86_64.apk](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-x86_64.apk) | Emulators / Chromebooks | ~19 MB |
-
-Requires Android 11 or newer. Your phone will ask you to allow installing apps from your browser or file manager the first time.
+Works on almost every phone from the last ~8 years (64-bit ARM). Requires Android 11 or newer. Your phone will ask you to allow installing apps from your browser or file manager the first time.
 
 ## Features
 - Instant QR generation as you type, with no network requests
