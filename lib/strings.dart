@@ -2,7 +2,7 @@
 class S {
   static const String appName = 'QR Atölye';
   static const String appVersion = '1.0.0';
-  static const String githubUrl = 'https://github.com/KULLANICI/qr_atolye';
+  static const String githubUrl = 'https://github.com/Bayraminadresi/qr_atolye';
 
   // Sekmeler
   static const String tabCreate = 'Oluştur';
