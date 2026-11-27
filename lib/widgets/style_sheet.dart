@@ -39,6 +39,7 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
   static final QrMatrix _sample = QrMatrix.build('QR', hasLogo: false);
   late final TextEditingController _fgHex;
   late final TextEditingController _bgHex;
+  late final TextEditingController _caption;
 
   EditorState get editor => widget.editor;
 
@@ -47,6 +48,7 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
     super.initState();
     _fgHex = TextEditingController(text: _hex(editor.style.fg));
     _bgHex = TextEditingController(text: _hex(editor.style.bg));
+    _caption = TextEditingController(text: editor.style.caption);
     editor.addListener(_syncHex);
   }
 
@@ -55,7 +57,12 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
     editor.removeListener(_syncHex);
     _fgHex.dispose();
     _bgHex.dispose();
+    _caption.dispose();
     super.dispose();
+  }
+
+  void _setCaption(String value) {
+    editor.setStyle(editor.style.copyWith(caption: value));
   }
 
   static String _hex(Color c) =>
@@ -69,6 +76,9 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
     final bg = _hex(editor.style.bg);
     if (_fgHex.text.toUpperCase() != fg) _fgHex.text = fg;
     if (_bgHex.text.toUpperCase() != bg) _bgHex.text = bg;
+    if (_caption.text != editor.style.caption) {
+      _caption.text = editor.style.caption;
+    }
   }
 
   void _applyHex(String value, {required bool foreground}) {
@@ -120,7 +130,11 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
           ),
           child: Column(
             children: [
-              QrPreview(matrix: _sample, style: style, size: 64),
+              QrPreview(
+                matrix: _sample,
+                style: style.copyWith(caption: ''),
+                size: 64,
+              ),
               const SizedBox(height: 4),
               Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
             ],
@@ -214,8 +228,9 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
                     _card(
                       label: t.name,
                       style: t.style,
-                      selected: t.style == style,
-                      onTap: () => editor.setStyle(t.style),
+                      selected: t.style == style.copyWith(caption: ''),
+                      onTap: () => editor
+                          .setStyle(t.style.copyWith(caption: style.caption)),
                     ),
                 ],
               ),
@@ -244,6 +259,39 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
                     label: Text(eyeNames[e]!),
                     selected: style.eye == e,
                     onSelected: (_) => editor.setStyle(style.copyWith(eye: e)),
+                  ),
+              ],
+            ),
+            _title(S.captionTitle),
+            TextField(
+              controller: _caption,
+              maxLength: QrStyle.captionMaxLength,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                hintText: S.captionHint,
+                helperText: S.captionHelper,
+                border: const OutlineInputBorder(),
+                isDense: true,
+                prefixIcon: const Icon(Icons.short_text),
+                suffixIcon: style.hasCaption
+                    ? IconButton(
+                        tooltip: S.removeLogo,
+                        icon: const Icon(Icons.close),
+                        onPressed: () => _setCaption(''),
+                      )
+                    : null,
+              ),
+              onChanged: _setCaption,
+            ),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final c in S.captionSuggestions)
+                  ActionChip(
+                    label: Text(c),
+                    onPressed: () => _setCaption(c),
                   ),
               ],
             ),

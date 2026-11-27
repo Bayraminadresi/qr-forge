@@ -12,11 +12,19 @@ class QrStyle {
   final Color fg;
   final Color bg;
 
+  /// Text shown in a frame below the QR ("Beni tara"); empty = no frame.
+  final String caption;
+
+  /// Extra image height (relative to width) used by the caption band.
+  static const double captionBandRatio = 0.2;
+  static const int captionMaxLength = 30;
+
   const QrStyle({
     required this.pattern,
     required this.eye,
     required this.fg,
     required this.bg,
+    this.caption = '',
   });
 
   static const QrStyle defaults = QrStyle(
@@ -26,20 +34,34 @@ class QrStyle {
     bg: Color(0xFFFFFFFF),
   );
 
-  QrStyle copyWith({DataPattern? pattern, EyeStyle? eye, Color? fg, Color? bg}) {
+  bool get hasCaption => caption.trim().isNotEmpty;
+
+  /// Height / width of the exported image.
+  double get aspectHeight => hasCaption ? 1 + captionBandRatio : 1;
+
+  QrStyle copyWith({
+    DataPattern? pattern,
+    EyeStyle? eye,
+    Color? fg,
+    Color? bg,
+    String? caption,
+  }) {
     return QrStyle(
       pattern: pattern ?? this.pattern,
       eye: eye ?? this.eye,
       fg: fg ?? this.fg,
       bg: bg ?? this.bg,
+      caption: caption ?? this.caption,
     );
   }
 
+  /// `caption` is only written when set, so older entries keep identical JSON.
   Map<String, dynamic> toJson() => {
         'pattern': pattern.name,
         'eye': eye.name,
         'fg': fg.toARGB32(),
         'bg': bg.toARGB32(),
+        if (caption.isNotEmpty) 'caption': caption,
       };
 
   static QrStyle fromJson(Map<String, dynamic> json) {
@@ -53,7 +75,8 @@ class QrStyle {
     }
     final fg = json['fg'] is int ? Color(json['fg'] as int) : defaults.fg;
     final bg = json['bg'] is int ? Color(json['bg'] as int) : defaults.bg;
-    return QrStyle(pattern: pattern, eye: eye, fg: fg, bg: bg);
+    final caption = json['caption'] is String ? json['caption'] as String : '';
+    return QrStyle(pattern: pattern, eye: eye, fg: fg, bg: bg, caption: caption);
   }
 
   String toJsonString() => jsonEncode(toJson());
@@ -72,8 +95,10 @@ class QrStyle {
       other.pattern == pattern &&
       other.eye == eye &&
       other.fg.toARGB32() == fg.toARGB32() &&
-      other.bg.toARGB32() == bg.toARGB32();
+      other.bg.toARGB32() == bg.toARGB32() &&
+      other.caption == caption;
 
   @override
-  int get hashCode => Object.hash(pattern, eye, fg.toARGB32(), bg.toARGB32());
+  int get hashCode =>
+      Object.hash(pattern, eye, fg.toARGB32(), bg.toARGB32(), caption);
 }

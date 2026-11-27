@@ -16,6 +16,9 @@ An Android app that turns a link (or any text) into a QR code instantly and **en
 - PNG/JPG go to the gallery album; SVG uses the system "Save as" dialog (no storage permission)
 - Material 3 interface that follows the system light/dark theme
 - On-device history (searchable, can be turned off and cleared)
+- **Wi-Fi QR:** enter network name, password and security (WPA/WEP/open, hidden network); scanning the code joins the network
+- **"Scan me" frame:** optional caption label below the QR (PNG, JPG and SVG)
+- **QR scanner:** read QR codes with the camera (open-source ZXing, fully offline); open links, copy text or Wi-Fi passwords, or turn the result into a new QR
 
 The app UI is in Turkish.
 
@@ -35,9 +38,12 @@ Expected output (no INTERNET):
 package: com.qratolye.qr_atolye
 permission: com.qratolye.qr_atolye.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 uses-permission: name='com.qratolye.qr_atolye.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+uses-permission: name='android.permission.CAMERA'
 ```
 
-(`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is an app-private permission that Android adds automatically to protect the app's internal broadcasts.)
+(`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is an app-private permission that Android adds automatically to protect the app's internal broadcasts. `CAMERA` is used only by the QR scanner and is requested the first time you open it.)
+
+The scanner deliberately uses the open-source ZXing library instead of Google ML Kit, because ML Kit pulls in the INTERNET permission.
 
 The project runs this check with a single command (Windows):
 
@@ -73,7 +79,7 @@ flutter build apk --release --split-per-abi
 | `app-x86_64-release.apk` (emulators / Chromebooks) | ~18.8 MB |
 
 ## Packages used
-`qr` (QR matrix), `sqflite`, `path`, `path_provider`, `shared_preferences`, `image_picker`, `gal`, `share_plus`. QR rendering is done by the app's own `CustomPainter`.
+`qr` (QR matrix), `sqflite`, `path`, `path_provider`, `shared_preferences`, `image_picker`, `gal`, `share_plus`. QR rendering is done by the app's own `CustomPainter`. Android side: `com.journeyapps:zxing-android-embedded` (scanner).
 
 ## License
 MIT. See [LICENSE](LICENSE).

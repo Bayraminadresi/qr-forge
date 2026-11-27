@@ -45,7 +45,7 @@ class QrPreview extends StatelessWidget {
     }
     return SizedBox(
       width: size,
-      height: size,
+      height: size * style.aspectHeight,
       child: CustomPaint(
         painter: QrArtPainter(matrix: mtx, style: style, logo: logo),
       ),

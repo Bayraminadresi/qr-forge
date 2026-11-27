@@ -10,12 +10,35 @@ class S {
   static const String tabSettings = 'Ayarlar';
 
   // Create screen
+  static const String scan = 'QR tara';
+  static const String scanPrompt = 'QR kodu çerçevenin içine getir';
+  static const String scanTypeUrl = 'Bağlantı';
+  static const String scanTypeText = 'Metin';
+  static const String scanTypeWifi = 'Wi-Fi ağı';
+  static const String scanSecurity = 'Güvenlik';
+  static const String scanOpen = 'Tarayıcıda aç';
+  static const String scanOpenFailed = 'Bağlantıyı açacak uygulama bulunamadı';
+  static const String scanCopy = 'Kopyala';
+  static const String scanCopied = 'Panoya kopyalandı';
+  static const String scanCopyPassword = 'Şifreyi kopyala';
+  static const String scanPasswordCopied = 'Şifre panoya kopyalandı';
+  static const String scanEdit = 'QR olarak düzenle';
+  static const String modeText = 'Link / Metin';
+  static const String modeWifi = 'Wi-Fi';
+  static const String wifiSsid = 'Ağ adı (SSID)';
+  static const String wifiSsidHint = 'Ör. EvAgi';
+  static const String wifiPassword = 'Şifre';
+  static const String wifiShowPassword = 'Şifreyi göster';
+  static const String wifiHidePassword = 'Şifreyi gizle';
+  static const String wifiHidden = 'Gizli ağ';
+  static const String wifiHiddenSub = 'Ağ adı yayınlanmıyorsa aç';
+  static String wifiTitle(String ssid) => 'Wi-Fi: $ssid';
   static const String inputLabel = 'Link veya metin';
   static const String inputHint = 'Linki yapıştır veya metin yaz';
   static const String exportSizeLabel = 'Kayıt boyutu';
   static const String fileTypeLabel = 'Dosya türü';
-  static String fileInfo(String type, int px) =>
-      'Kaydedilecek dosya: $type · $px × $px px';
+  static String fileInfo(String type, int w, int h) =>
+      'Kaydedilecek dosya: $type · $w × $h px';
   static const String fileInfoSvg =
       'Kaydedilecek dosya: SVG · vektör, her boyutta net. Kaydet, konum seçmeni ister.';
   static const String savedFile = 'Dosya kaydedildi';
@@ -39,6 +62,15 @@ class S {
   static const String templates = 'Şablonlar';
   static const String pattern = 'Desen';
   static const String eye = 'Köşe';
+  static const String captionTitle = 'Çerçeve yazısı';
+  static const String captionHint = 'Ör. Beni tara';
+  static const String captionHelper = 'QR\'ın altına yazılı bir etiket ekler. Boş = çerçeve yok.';
+  static const List<String> captionSuggestions = [
+    'Beni tara',
+    'Menü için tara',
+    'Wi-Fi için tara',
+    'Web sitemiz',
+  ];
   static const String fgColor = 'Ön plan rengi';
   static const String bgColor = 'Arka plan rengi';
   static const String logo = 'Logo';

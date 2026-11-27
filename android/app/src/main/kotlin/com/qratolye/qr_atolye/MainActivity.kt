@@ -4,6 +4,9 @@ import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.net.Uri
+import com.journeyapps.barcodescanner.ScanIntentResult
+import com.journeyapps.barcodescanner.ScanOptions
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -70,15 +73,43 @@ class MainActivity : FlutterActivity() {
                         @Suppress("DEPRECATION")
                         startActivityForResult(intent, SAVE_REQUEST)
                     }
+                    "scanQr" -> {
+                        pendingScan?.success(null)
+                        pendingScan = result
+                        val options = ScanOptions()
+                            .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                            .setPrompt(call.argument<String>("prompt") ?: "")
+                            .setBeepEnabled(false)
+                            .setOrientationLocked(false)
+                        @Suppress("DEPRECATION")
+                        startActivityForResult(options.createScanIntent(this), SCAN_REQUEST)
+                    }
+                    "openUrl" -> {
+                        val url = call.argument<String>("url")
+                        try {
+                            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            result.success(true)
+                        } catch (e: Exception) {
+                            result.success(false)
+                        }
+                    }
                     else -> result.notImplemented()
                 }
             }
     }
 
+    private var pendingScan: MethodChannel.Result? = null
+
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SCAN_REQUEST) {
+            val scan = pendingScan ?: return
+            pendingScan = null
+            scan.success(ScanIntentResult.parseActivityResult(resultCode, data).contents)
+            return
+        }
         if (requestCode != SAVE_REQUEST) return
         val result = pendingResult ?: return
         val bytes = pendingBytes
@@ -116,5 +147,6 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val SAVE_REQUEST = 4242
+        private const val SCAN_REQUEST = 4243
     }
 }

@@ -74,12 +74,14 @@ String buildQrSvg({
 
   final fg = _hex(style.fg);
   final bg = _hex(style.bg);
+  final viewH = total * style.aspectHeight;
+  final pxH = (sizePx * style.aspectHeight).round();
   final out = StringBuffer()
     ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
     ..writeln('<svg xmlns="http://www.w3.org/2000/svg" '
         'xmlns:xlink="http://www.w3.org/1999/xlink" '
-        'width="$sizePx" height="$sizePx" viewBox="0 0 $total $total">')
-    ..writeln('<rect width="$total" height="$total" fill="$bg"/>')
+        'width="$sizePx" height="$pxH" viewBox="0 0 $total ${_f(viewH)}">')
+    ..writeln('<rect width="$total" height="${_f(viewH)}" fill="$bg"/>')
     ..writeln('<path fill="$fg" d="$data"/>')
     ..writeln('<path fill="$fg" fill-rule="evenodd" d="$eyes"/>');
 
@@ -94,6 +96,25 @@ String buildQrSvg({
           'href="data:$logoMime;base64,${base64Encode(logoBytes)}" '
           'xlink:href="data:$logoMime;base64,${base64Encode(logoBytes)}"/>');
   }
+  if (style.hasCaption) {
+    // Same geometry as QrArtPainter.captionRect with module size 1.
+    final w = total.toDouble();
+    final left = 4.0, right = w - 4, top = w - 0.5;
+    final bottom = w * (1 + QrStyle.captionBandRatio) - 3;
+    final h = bottom - top;
+    final text = style.caption.trim();
+    final maxW = (right - left) - h * 0.8;
+    var fontSize = h * 0.5;
+    final estimated = text.length * fontSize * 0.62;
+    if (estimated > maxW) fontSize *= maxW / estimated;
+    out
+      ..writeln('<rect x="${_f(left)}" y="${_f(top)}" width="${_f(right - left)}" '
+          'height="${_f(h)}" rx="${_f(h * 0.35)}" fill="$fg"/>')
+      ..writeln('<text x="${_f(w / 2)}" y="${_f(top + h / 2)}" fill="$bg" '
+          'font-family="Roboto, Arial, Helvetica, sans-serif" font-weight="700" '
+          'font-size="${_f(fontSize)}" text-anchor="middle" '
+          'dominant-baseline="central">${_xml(text)}</text>');
+  }
   out.writeln('</svg>');
   return out.toString();
 }
@@ -106,6 +127,12 @@ String _f(double v) {
   }
   return s == '-0' ? '0' : s;
 }
+
+String _xml(String s) => s
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 
 String _hex(Color c) =>
     '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';

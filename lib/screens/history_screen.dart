@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../qr/qr_matrix.dart';
+import '../qr/wifi_payload.dart';
 import '../services/export_service.dart';
 import '../services/history_db.dart';
 import '../services/logo_store.dart';
@@ -61,6 +62,12 @@ class HistoryScreenState extends State<HistoryScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  /// Wi-Fi entries show the network name instead of the raw payload (and never the password).
+  static String _displayTitle(String text) {
+    final wifi = WifiConfig.parse(text);
+    return wifi == null ? text : S.wifiTitle(wifi.ssid);
   }
 
   static String _two(int v) => v.toString().padLeft(2, '0');
@@ -179,7 +186,7 @@ class HistoryScreenState extends State<HistoryScreen> {
                             key: ValueKey(e.id),
                             leading: _Thumb(entry: e),
                             title: Text(
-                              e.text,
+                              _displayTitle(e.text),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -249,7 +256,7 @@ class _ThumbState extends State<_Thumb> {
   Widget build(BuildContext context) {
     return QrPreview(
       matrix: _matrix,
-      style: widget.entry.style,
+      style: widget.entry.style.copyWith(caption: ''),
       logo: _logo,
       size: 56,
     );

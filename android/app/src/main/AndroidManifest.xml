@@ -1,8 +1,16 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Camera is optional: the app still installs on devices without one. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
         android:label="QR Atölye"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- ZXing scanner screen: follow the phone's rotation instead of forcing landscape. -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            tools:replace="screenOrientation"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"

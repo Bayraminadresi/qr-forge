@@ -5,12 +5,15 @@ import 'package:flutter/services.dart';
 
 import '../models/export_format.dart';
 import '../qr/contrast.dart';
+import '../qr/qr_image_exporter.dart';
+import '../qr/wifi_payload.dart';
 import '../services/export_service.dart';
 import '../services/history_db.dart';
 import '../services/settings_service.dart';
 import '../state/editor_state.dart';
 import '../strings.dart';
 import '../widgets/qr_preview.dart';
+import '../widgets/scan_result_sheet.dart';
 import '../widgets/style_sheet.dart';
 
 class CreateScreen extends StatefulWidget {
@@ -29,33 +32,178 @@ class CreateScreen extends StatefulWidget {
   State<CreateScreen> createState() => _CreateScreenState();
 }
 
+enum _InputMode { text, wifi }
+
 class _CreateScreenState extends State<CreateScreen> {
   late final TextEditingController _controller;
+  final TextEditingController _ssid = TextEditingController();
+  final TextEditingController _wifiPassword = TextEditingController();
   bool _busy = false;
+  _InputMode _mode = _InputMode.text;
+  WifiConfig _wifi = const WifiConfig();
+  bool _showPassword = false;
 
   EditorState get editor => widget.editor;
 
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: editor.text);
+    _controller = TextEditingController();
     editor.addListener(_syncController);
+    _syncController();
   }
 
+  /// Keeps the inputs in step with the editor (history, share intent, scanner).
   void _syncController() {
-    if (_controller.text != editor.text) {
+    final text = editor.text;
+    if (WifiConfig.looksLikeWifi(text)) {
+      if (text != _wifi.toPayload()) {
+        final parsed = WifiConfig.parse(text)!;
+        _wifi = parsed;
+        _ssid.text = parsed.ssid;
+        _wifiPassword.text = parsed.password;
+      }
+      if (_mode != _InputMode.wifi && mounted) {
+        setState(() => _mode = _InputMode.wifi);
+      }
+      return;
+    }
+    if (_mode == _InputMode.wifi && text.isNotEmpty && mounted) {
+      setState(() => _mode = _InputMode.text);
+    }
+    if (_mode == _InputMode.text && _controller.text != text) {
       _controller.value = TextEditingValue(
-        text: editor.text,
-        selection: TextSelection.collapsed(offset: editor.text.length),
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
       );
     }
+  }
+
+  void _setMode(_InputMode mode) {
+    if (mode == _mode) return;
+    setState(() => _mode = mode);
+    if (mode == _InputMode.wifi) {
+      editor.setText(_wifi.toPayload());
+    } else {
+      _controller.clear();
+      editor.setText('');
+    }
+  }
+
+  void _updateWifi(WifiConfig c) {
+    setState(() => _wifi = c);
+    editor.setText(c.toPayload());
   }
 
   @override
   void dispose() {
     editor.removeListener(_syncController);
     _controller.dispose();
+    _ssid.dispose();
+    _wifiPassword.dispose();
     super.dispose();
+  }
+
+  Widget _textInput() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _controller,
+          minLines: 1,
+          maxLines: 4,
+          keyboardType: TextInputType.multiline,
+          decoration: InputDecoration(
+            labelText: S.inputLabel,
+            hintText: S.inputHint,
+            prefixIcon: const Icon(Icons.link),
+            border: const OutlineInputBorder(),
+            filled: true,
+            suffixIcon: editor.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: S.clear,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => editor.setText(''),
+                  ),
+          ),
+          onChanged: editor.setText,
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            FilledButton.tonalIcon(
+              onPressed: _paste,
+              icon: const Icon(Icons.content_paste),
+              label: const Text(S.paste),
+            ),
+            const SizedBox(width: 8),
+            TextButton.icon(
+              onPressed: editor.text.isEmpty ? null : () => editor.setText(''),
+              icon: const Icon(Icons.clear_all),
+              label: const Text(S.clear),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _wifiInput() {
+    final noPass = _wifi.security == WifiSecurity.none;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _ssid,
+          decoration: const InputDecoration(
+            labelText: S.wifiSsid,
+            hintText: S.wifiSsidHint,
+            prefixIcon: Icon(Icons.wifi),
+            border: OutlineInputBorder(),
+            filled: true,
+          ),
+          onChanged: (v) => _updateWifi(_wifi.copyWith(ssid: v)),
+        ),
+        const SizedBox(height: 12),
+        SegmentedButton<WifiSecurity>(
+          showSelectedIcon: false,
+          segments: [
+            for (final s in WifiSecurity.values)
+              ButtonSegment(value: s, label: Text(s.label)),
+          ],
+          selected: {_wifi.security},
+          onSelectionChanged: (v) => _updateWifi(_wifi.copyWith(security: v.first)),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _wifiPassword,
+          enabled: !noPass,
+          obscureText: !_showPassword,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(
+            labelText: S.wifiPassword,
+            prefixIcon: const Icon(Icons.key),
+            border: const OutlineInputBorder(),
+            filled: true,
+            suffixIcon: IconButton(
+              tooltip: _showPassword ? S.wifiHidePassword : S.wifiShowPassword,
+              icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility),
+              onPressed: () => setState(() => _showPassword = !_showPassword),
+            ),
+          ),
+          onChanged: (v) => _updateWifi(_wifi.copyWith(password: v)),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text(S.wifiHidden),
+          subtitle: const Text(S.wifiHiddenSub),
+          value: _wifi.hidden,
+          onChanged: (v) => _updateWifi(_wifi.copyWith(hidden: v)),
+        ),
+      ],
+    );
   }
 
   Future<void> _paste() async {
@@ -155,7 +303,16 @@ class _CreateScreenState extends State<CreateScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text(S.appName)),
+      appBar: AppBar(
+        title: const Text(S.appName),
+        actions: [
+          IconButton(
+            tooltip: S.scan,
+            icon: const Icon(Icons.qr_code_scanner),
+            onPressed: () => scanAndShow(context, editor),
+          ),
+        ],
+      ),
       body: ListenableBuilder(
         listenable: editor,
         builder: (context, _) {
@@ -169,45 +326,24 @@ class _CreateScreenState extends State<CreateScreen> {
               return ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  TextField(
-                    controller: _controller,
-                    minLines: 1,
-                    maxLines: 4,
-                    keyboardType: TextInputType.multiline,
-                    decoration: InputDecoration(
-                      labelText: S.inputLabel,
-                      hintText: S.inputHint,
-                      prefixIcon: const Icon(Icons.link),
-                      border: const OutlineInputBorder(),
-                      filled: true,
-                      suffixIcon: editor.text.isEmpty
-                          ? null
-                          : IconButton(
-                              tooltip: S.clear,
-                              icon: const Icon(Icons.close),
-                              onPressed: () => editor.setText(''),
-                            ),
-                    ),
-                    onChanged: editor.setText,
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      FilledButton.tonalIcon(
-                        onPressed: _paste,
-                        icon: const Icon(Icons.content_paste),
-                        label: const Text(S.paste),
+                  SegmentedButton<_InputMode>(
+                    segments: const [
+                      ButtonSegment(
+                        value: _InputMode.text,
+                        icon: Icon(Icons.link),
+                        label: Text(S.modeText),
                       ),
-                      const SizedBox(width: 8),
-                      TextButton.icon(
-                        onPressed: editor.text.isEmpty
-                            ? null
-                            : () => editor.setText(''),
-                        icon: const Icon(Icons.clear_all),
-                        label: const Text(S.clear),
+                      ButtonSegment(
+                        value: _InputMode.wifi,
+                        icon: Icon(Icons.wifi),
+                        label: Text(S.modeWifi),
                       ),
                     ],
+                    selected: {_mode},
+                    onSelectionChanged: (v) => _setMode(v.first),
                   ),
+                  const SizedBox(height: 16),
+                  if (_mode == _InputMode.text) _textInput() else _wifiInput(),
                   const SizedBox(height: 16),
                   Card.outlined(
                     child: Padding(
@@ -279,7 +415,12 @@ class _CreateScreenState extends State<CreateScreen> {
                   const SizedBox(height: 6),
                   Text(
                     format.isRaster
-                        ? S.fileInfo(format.label, widget.settings.exportSize)
+                        ? S.fileInfo(
+                            format.label,
+                            widget.settings.exportSize,
+                            exportHeight(
+                                editor.style, widget.settings.exportSize),
+                          )
                         : S.fileInfoSvg,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: scheme.onSurfaceVariant,

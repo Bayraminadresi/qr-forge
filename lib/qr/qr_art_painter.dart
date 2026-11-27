@@ -82,11 +82,14 @@ class QrArtPainter extends CustomPainter {
     _drawEye(canvas, origin + (n - 7) * m, origin, m, fgPaint);
     _drawEye(canvas, origin, origin + (n - 7) * m, m, fgPaint);
 
+    // Caption frame ("Beni tara") below the QR.
+    if (style.hasCaption) _drawCaption(canvas, size.width, m);
+
     // Logo
     final img = logo;
     if (img != null) {
       final box = 0.2 * n * m;
-      final center = Offset(size.width / 2, size.height / 2);
+      final center = Offset(size.width / 2, size.width / 2);
       final boxRect = Rect.fromCenter(center: center, width: box, height: box);
       canvas.drawRRect(
         RRect.fromRectAndRadius(boxRect.inflate(m), Radius.circular(m)),
@@ -104,6 +107,50 @@ class QrArtPainter extends CustomPainter {
       );
     }
   }
+
+  /// Pill-shaped label in [style.fg] with the caption in [style.bg].
+  /// The QR keeps a quiet zone of 3.5 modules above the pill.
+  void _drawCaption(Canvas canvas, double w, double m) {
+    final pill = captionRect(w, m);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(pill, Radius.circular(pill.height * 0.35)),
+      Paint()
+        ..color = style.fg
+        ..isAntiAlias = true,
+    );
+    final maxTextWidth = pill.width - pill.height * 0.8;
+    var fontSize = pill.height * 0.5;
+    TextPainter layout() => TextPainter(
+          text: TextSpan(
+            text: style.caption.trim(),
+            style: TextStyle(
+              color: style.bg,
+              fontSize: fontSize,
+              fontWeight: FontWeight.w700,
+              letterSpacing: fontSize * 0.04,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+          maxLines: 1,
+        )..layout();
+    var tp = layout();
+    if (tp.width > maxTextWidth) {
+      fontSize *= maxTextWidth / tp.width;
+      tp = layout();
+    }
+    tp.paint(
+      canvas,
+      Offset(pill.center.dx - tp.width / 2, pill.center.dy - tp.height / 2),
+    );
+  }
+
+  /// Caption pill geometry for an image of width [w] and module size [m].
+  static Rect captionRect(double w, double m) => Rect.fromLTRB(
+        4 * m,
+        w - 0.5 * m,
+        w - 4 * m,
+        w * (1 + QrStyle.captionBandRatio) - 3 * m,
+      );
 
   void _drawEye(Canvas canvas, double x, double y, double m, Paint paint) {
     final outer = Rect.fromLTWH(x, y, 7 * m, 7 * m);

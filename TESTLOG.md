@@ -48,4 +48,7 @@ If a row fails to scan: change only the related number (e.g. dot radius `0.42m`,
 - [ ] File type PNG / JPG / SVG: JPG lands in the gallery as image/jpeg (verified 2026-11-27, 1024 px); SVG opens the system Save-as dialog (verified opening) and the saved SVG scans; size picker is disabled for SVG.
 - [ ] Create screen: export size selector sits right above the Style button; 2048 → 2048 px PNG, choice is remembered after restart.
 - [ ] Settings (no export size or privacy section): history off → new saves are not added; "Make current style default" + restart → that style loads; Source code → copied to clipboard.
+- [ ] Wi-Fi mode: name + password + WPA → another phone's camera offers to join the network (also WEP, open, hidden). Wi-Fi payload arriving via Share switches to the Wi-Fi form (verified 2026-11-27). History shows "Wi-Fi: <name>", never the password.
+- [ ] Caption: "Beni tara" chip → label appears below the QR; PNG/JPG are 1024 × 1229, SVG shows the text; the QR still scans.
+- [ ] Scanner (top-right icon): first use asks for camera permission (prompt verified 2026-11-27); a link offers "Open in browser", a Wi-Fi QR shows name/password with copy; "Edit as QR" loads it into the editor.
 - [ ] Chrome Share → QR Atölye (app closed and open) → link appears in the field and the QR shows.
