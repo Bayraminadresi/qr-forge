@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart' show ThemeMode, ValueNotifier;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/export_format.dart';
@@ -9,6 +10,7 @@ class SettingsService {
   static const _kExportFormat = 'export_format';
   static const _kOnboardingDone = 'onboarding_done';
   static const _kLanguage = 'language';
+  static const _kThemeMode = 'theme_mode';
   // No longer used: the "default style" setting was removed.
   static const _kLegacyDefaultStyle = 'default_style';
   static const List<int> exportSizes = [512, 1024, 2048];
@@ -18,6 +20,9 @@ class SettingsService {
   bool _historyEnabled = true;
   ExportFormat _exportFormat = ExportFormat.png;
   bool _onboardingDone = false;
+
+  /// App theme (system / light / dark); the app rebuilds when it changes.
+  final ValueNotifier<ThemeMode> themeMode = ValueNotifier(ThemeMode.system);
 
   ExportFormat get exportFormat => _exportFormat;
   int get exportSize => _exportSize;
@@ -32,7 +37,13 @@ class SettingsService {
     _historyEnabled = prefs.getBool(_kHistoryEnabled) ?? true;
     _exportFormat = ExportFormat.fromName(prefs.getString(_kExportFormat));
     _onboardingDone = prefs.getBool(_kOnboardingDone) ?? false;
-    S.lang = prefs.getString(_kLanguage) == AppLang.tr.name ? AppLang.tr : AppLang.en;
+    themeMode.value = ThemeMode.values.firstWhere(
+      (m) => m.name == prefs.getString(_kThemeMode),
+      orElse: () => ThemeMode.system,
+    );
+    S.lang = prefs.getString(_kLanguage) == AppLang.tr.name
+        ? AppLang.tr
+        : AppLang.en;
     if (prefs.containsKey(_kLegacyDefaultStyle)) {
       await prefs.remove(_kLegacyDefaultStyle);
     }
@@ -59,6 +70,11 @@ class SettingsService {
   Future<void> setLanguage(AppLang value) async {
     S.lang = value;
     await _prefs?.setString(_kLanguage, value.name);
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    themeMode.value = mode;
+    await _prefs?.setString(_kThemeMode, mode.name);
   }
 
   Future<void> setOnboardingDone(bool value) async {

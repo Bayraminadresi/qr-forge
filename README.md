@@ -44,7 +44,7 @@ Most QR code apps and websites send what you type to their servers, show ads, tr
 
 **Also**
 - English and Turkish, chosen on first launch
-- Light and dark theme that follows your phone
+- Light or dark theme, or follow your phone's setting
 - Share the app itself with friends, even without internet (Quick Share / Bluetooth)
 
 License: MIT

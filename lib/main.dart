@@ -35,10 +35,17 @@ class QrForgeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: settings.themeMode,
+      builder: (context, mode, _) => _app(mode),
+    );
+  }
+
+  Widget _app(ThemeMode mode) {
     return MaterialApp(
       title: S.appName,
       debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.system,
+      themeMode: mode,
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
@@ -58,9 +65,9 @@ class QrForgeApp extends StatelessWidget {
                 onDone: () async {
                   await settings.setOnboardingDone(true);
                   if (!context.mounted) return;
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => _home()),
-                  );
+                  Navigator.of(
+                    context,
+                  ).pushReplacement(MaterialPageRoute(builder: (_) => _home()));
                 },
               ),
             ),

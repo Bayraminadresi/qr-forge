@@ -60,7 +60,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (ok != true) return;
     await widget.history.deleteAll();
-    await LogoStore.cleanupOrphans(widget.history, keepPath: widget.editor.logoPath);
+    await LogoStore.cleanupOrphans(
+      widget.history,
+      keepPath: widget.editor.logoPath,
+    );
     _snack(S.historyCleared);
   }
 
@@ -98,14 +101,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _header(String text) => Padding(
-        padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
-        child: Text(
-          text,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
-              ),
-        ),
-      );
+    padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.titleSmall
+          ?.copyWith(color: Theme.of(context).colorScheme.primary),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -147,6 +149,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   await settings.setLanguage(v.first);
                   widget.onLanguageChanged();
                 },
+              ),
+            ),
+          ),
+          ListTile(
+            leading: Icon(Icons.dark_mode_outlined),
+            title: Text(S.theme),
+            subtitle: Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: ValueListenableBuilder<ThemeMode>(
+                valueListenable: settings.themeMode,
+                builder: (context, mode, _) => SegmentedButton<ThemeMode>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(
+                      value: ThemeMode.system,
+                      label: Text(S.themeSystem),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.light,
+                      label: Text(S.themeLight),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.dark,
+                      label: Text(S.themeDark),
+                    ),
+                  ],
+                  selected: {mode},
+                  onSelectionChanged: (v) => settings.setThemeMode(v.first),
+                ),
               ),
             ),
           ),

@@ -9,7 +9,7 @@ class S {
   static String _t(String en, String tr) => lang == AppLang.tr ? tr : en;
 
   static const String appName = 'QR Forge';
-  static const String appVersion = '1.1.1';
+  static const String appVersion = '1.2.0';
   static const String githubUrl = 'https://github.com/Bayraminadresi/qr-forge';
   static const String galleryAlbum = 'QR Forge';
 
@@ -21,6 +21,12 @@ class S {
   static String get languageText => _t(
       'You can change it later in Settings.',
       'Daha sonra Ayarlar\'dan değiştirebilirsin.');
+
+  // Theme
+  static String get theme => _t('Theme', 'Tema');
+  static String get themeSystem => _t('System', 'Sistem');
+  static String get themeLight => _t('Light', 'Açık');
+  static String get themeDark => _t('Dark', 'Koyu');
 
   // Tabs
   static String get tabCreate => _t('Create', 'Oluştur');
