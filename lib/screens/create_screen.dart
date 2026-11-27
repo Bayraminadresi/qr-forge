@@ -1,0 +1,234 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../qr/contrast.dart';
+import '../qr/qr_image_exporter.dart';
+import '../services/export_service.dart';
+import '../services/history_db.dart';
+import '../services/settings_service.dart';
+import '../state/editor_state.dart';
+import '../strings.dart';
+import '../widgets/qr_preview.dart';
+import '../widgets/style_sheet.dart';
+
+class CreateScreen extends StatefulWidget {
+  final EditorState editor;
+  final SettingsService settings;
+  final HistoryDb history;
+
+  const CreateScreen({
+    super.key,
+    required this.editor,
+    required this.settings,
+    required this.history,
+  });
+
+  @override
+  State<CreateScreen> createState() => _CreateScreenState();
+}
+
+class _CreateScreenState extends State<CreateScreen> {
+  late final TextEditingController _controller;
+  bool _busy = false;
+
+  EditorState get editor => widget.editor;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: editor.text);
+    editor.addListener(_syncController);
+  }
+
+  void _syncController() {
+    if (_controller.text != editor.text) {
+      _controller.value = TextEditingValue(
+        text: editor.text,
+        selection: TextSelection.collapsed(offset: editor.text.length),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    editor.removeListener(_syncController);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _paste() async {
+    final data = await Clipboard.getData('text/plain');
+    final text = data?.text;
+    if (text == null || text.isEmpty) {
+      _snack(S.clipboardEmpty);
+      return;
+    }
+    editor.setText(text);
+  }
+
+  void _snack(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  Future<void> _export({required bool share}) async {
+    final matrix = editor.matrix;
+    if (matrix == null || _busy) return;
+    setState(() => _busy = true);
+    final text = editor.text;
+    final style = editor.style;
+    final logoPath = editor.logoPath;
+    try {
+      final png = await renderQrPng(
+        matrix: matrix,
+        style: style,
+        logo: editor.logoImage,
+        sizePx: widget.settings.exportSize,
+      );
+      bool ok;
+      if (share) {
+        try {
+          await ExportService.sharePng(png);
+          ok = true;
+        } catch (_) {
+          ok = false;
+        }
+      } else {
+        ok = await ExportService.saveToGallery(png);
+      }
+      if (ok && widget.settings.historyEnabled) {
+        await widget.history.upsert(text, style, logoPath);
+      }
+      if (share) {
+        if (!ok) _snack(S.shareFailed);
+      } else {
+        _snack(ok ? S.saved : S.saveFailed);
+      }
+    } catch (_) {
+      _snack(share ? S.shareFailed : S.saveFailed);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListenableBuilder(
+        listenable: editor,
+        builder: (context, _) {
+          final warnings = contrastWarnings(editor.style.fg, editor.style.bg);
+          final canExport = editor.canExport && !_busy;
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              final previewSize = math.min(constraints.maxWidth * 0.8, 360.0);
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text(S.appName, style: Theme.of(context).textTheme.titleLarge),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _controller,
+                    minLines: 1,
+                    maxLines: 4,
+                    keyboardType: TextInputType.multiline,
+                    decoration: const InputDecoration(
+                      hintText: S.inputHint,
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: editor.setText,
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      FilledButton.tonalIcon(
+                        onPressed: _paste,
+                        icon: const Icon(Icons.content_paste),
+                        label: const Text(S.paste),
+                      ),
+                      const SizedBox(width: 8),
+                      TextButton.icon(
+                        onPressed: () => editor.setText(''),
+                        icon: const Icon(Icons.clear),
+                        label: const Text(S.clear),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Center(
+                    child: editor.tooLong
+                        ? SizedBox(
+                            width: previewSize,
+                            height: previewSize,
+                            child: Center(
+                              child: Text(
+                                S.tooLong,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.error,
+                                ),
+                              ),
+                            ),
+                          )
+                        : QrPreview(
+                            matrix: editor.matrix,
+                            style: editor.style,
+                            logo: editor.logoImage,
+                            size: previewSize,
+                          ),
+                  ),
+                  const SizedBox(height: 8),
+                  for (final w in warnings)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(Icons.warning_amber, color: Colors.orange),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              w == ContrastWarning.low
+                                  ? S.warnLowContrast
+                                  : S.warnInverted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: () => showStyleSheet(context, editor),
+                        icon: const Icon(Icons.palette_outlined),
+                        label: const Text(S.style),
+                      ),
+                      FilledButton.icon(
+                        onPressed: canExport ? () => _export(share: false) : null,
+                        icon: const Icon(Icons.download),
+                        label: const Text(S.save),
+                      ),
+                      FilledButton.icon(
+                        onPressed: canExport ? () => _export(share: true) : null,
+                        icon: const Icon(Icons.share),
+                        label: const Text(S.share),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
