@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -14,6 +13,7 @@ import '../models/qr_style.dart';
 import '../qr/qr_image_exporter.dart';
 import '../qr/qr_matrix.dart';
 import '../qr/qr_svg_exporter.dart';
+import '../strings.dart';
 
 class ExportFile {
   final Uint8List bytes;
@@ -92,7 +92,7 @@ class ExportService {
       try {
         await Gal.putImageBytes(
           file.bytes,
-          album: 'QR Atölye',
+          album: S.galleryAlbum,
           name: 'qr_${DateTime.now().millisecondsSinceEpoch}',
         );
         return SaveResult.savedToGallery;

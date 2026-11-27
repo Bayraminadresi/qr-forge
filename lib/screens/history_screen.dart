@@ -119,16 +119,16 @@ class HistoryScreenState extends State<HistoryScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text(S.clearAll),
-        content: const Text(S.clearAllConfirm),
+        title: Text(S.clearAll),
+        content: Text(S.clearAllConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text(S.cancel),
+            child: Text(S.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text(S.delete),
+            child: Text(S.delete),
           ),
         ],
       ),
@@ -144,34 +144,34 @@ class HistoryScreenState extends State<HistoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(S.tabHistory),
+        title: Text(S.tabHistory),
         actions: [
           IconButton(
             tooltip: S.clearAll,
             onPressed: _entries.isEmpty && _search.text.isEmpty ? null : _clearAll,
-            icon: const Icon(Icons.delete_sweep_outlined),
+            icon: Icon(Icons.delete_sweep_outlined),
           ),
         ],
       ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: SearchBar(
               controller: _search,
               hintText: S.searchHint,
-              leading: const Icon(Icons.search),
-              elevation: const WidgetStatePropertyAll(0),
+              leading: Icon(Icons.search),
+              elevation: WidgetStatePropertyAll(0),
               onChanged: (_) => refresh(),
             ),
           ),
           Expanded(
             child: !_loaded
-                ? const SizedBox.shrink()
+                ? SizedBox.shrink()
                 : _entries.isEmpty
                     ? Center(
                         child: Padding(
-                          padding: const EdgeInsets.all(24),
+                          padding: EdgeInsets.all(24),
                           child: Text(
                             _search.text.isEmpty ? S.historyEmpty : S.noResults,
                             textAlign: TextAlign.center,
@@ -197,7 +197,7 @@ class HistoryScreenState extends State<HistoryScreen> {
                                 if (v == 'share') _share(e);
                                 if (v == 'delete') _delete(e);
                               },
-                              itemBuilder: (context) => const [
+                              itemBuilder: (context) => [
                                 PopupMenuItem(value: 'share', child: Text(S.share)),
                                 PopupMenuItem(value: 'delete', child: Text(S.delete)),
                               ],

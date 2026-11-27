@@ -1,14 +1,21 @@
+import '../strings.dart';
+
 /// Wi-Fi network QR payload ("WIFI:T:WPA;S:name;P:secret;;"), the format
 /// understood by Android and iOS cameras.
 enum WifiSecurity {
-  wpa('WPA', 'WPA/WPA2/WPA3'),
-  wep('WEP', 'WEP'),
-  none('nopass', 'Şifresiz');
+  wpa('WPA'),
+  wep('WEP'),
+  none('nopass');
 
   final String code;
-  final String label;
 
-  const WifiSecurity(this.code, this.label);
+  const WifiSecurity(this.code);
+
+  String get label => switch (this) {
+        WifiSecurity.wpa => 'WPA/WPA2/WPA3',
+        WifiSecurity.wep => 'WEP',
+        WifiSecurity.none => S.wifiOpen,
+      };
 }
 
 class WifiConfig {

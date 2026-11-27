@@ -14,11 +14,15 @@ class SettingsScreen extends StatefulWidget {
   final EditorState editor;
   final HistoryDb history;
 
+  /// Called after the UI language changes so the whole shell rebuilds.
+  final VoidCallback onLanguageChanged;
+
   const SettingsScreen({
     super.key,
     required this.settings,
     required this.editor,
     required this.history,
+    required this.onLanguageChanged,
   });
 
   @override
@@ -39,17 +43,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        icon: const Icon(Icons.delete_forever_outlined),
-        title: const Text(S.deleteHistory),
-        content: const Text(S.clearAllConfirm),
+        icon: Icon(Icons.delete_forever_outlined),
+        title: Text(S.deleteHistory),
+        content: Text(S.clearAllConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text(S.cancel),
+            child: Text(S.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text(S.delete),
+            child: Text(S.delete),
           ),
         ],
       ),
@@ -69,18 +73,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.link),
-              title: const Text(S.shareAppLink),
-              subtitle: const Text(S.shareAppLinkSub),
+              leading: Icon(Icons.link),
+              title: Text(S.shareAppLink),
+              subtitle: Text(S.shareAppLinkSub),
               onTap: () => Navigator.pop(context, 'link'),
             ),
             ListTile(
-              leading: const Icon(Icons.android),
-              title: const Text(S.shareAppApk),
-              subtitle: const Text(S.shareAppApkSub),
+              leading: Icon(Icons.android),
+              title: Text(S.shareAppApk),
+              subtitle: Text(S.shareAppApkSub),
               onTap: () => Navigator.pop(context, 'apk'),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
           ],
         ),
       ),
@@ -94,7 +98,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _header(String text) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
         child: Text(
           text,
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
@@ -106,14 +110,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(S.tabSettings)),
+      appBar: AppBar(title: Text(S.tabSettings)),
       body: ListView(
         children: [
           _header(S.sectionHistory),
           SwitchListTile(
-            secondary: const Icon(Icons.history),
-            title: const Text(S.keepHistory),
-            subtitle: const Text(S.keepHistorySub),
+            secondary: Icon(Icons.history),
+            title: Text(S.keepHistory),
+            subtitle: Text(S.keepHistorySub),
             value: settings.historyEnabled,
             onChanged: (v) async {
               await settings.setHistoryEnabled(v);
@@ -121,43 +125,67 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.delete_forever_outlined),
-            title: const Text(S.deleteHistory),
+            leading: Icon(Icons.delete_forever_outlined),
+            title: Text(S.deleteHistory),
             onTap: _deleteHistory,
           ),
-          const Divider(),
+          Divider(),
           _header(S.sectionApp),
           ListTile(
-            leading: const Icon(Icons.share_outlined),
-            title: const Text(S.shareApp),
-            subtitle: const Text(S.shareAppSub),
-            onTap: _shareApp,
-          ),
-          ListTile(
-            leading: const Icon(Icons.tour_outlined),
-            title: const Text(S.showTour),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => OnboardingScreen(
-                  onDone: () => Navigator.of(context).pop(),
-                ),
+            leading: Icon(Icons.translate),
+            title: Text(S.language),
+            subtitle: Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: SegmentedButton<AppLang>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(value: AppLang.en, label: Text(S.langEnglish)),
+                  ButtonSegment(value: AppLang.tr, label: Text(S.langTurkish)),
+                ],
+                selected: {S.lang},
+                onSelectionChanged: (v) async {
+                  await settings.setLanguage(v.first);
+                  widget.onLanguageChanged();
+                },
               ),
             ),
           ),
-          const Divider(),
+          ListTile(
+            leading: Icon(Icons.share_outlined),
+            title: Text(S.shareApp),
+            subtitle: Text(S.shareAppSub),
+            onTap: _shareApp,
+          ),
+          ListTile(
+            leading: Icon(Icons.tour_outlined),
+            title: Text(S.showTour),
+            onTap: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => OnboardingScreen(
+                    settings: settings,
+                    onDone: () => Navigator.of(context).pop(),
+                  ),
+                ),
+              );
+              // The tour may have switched the language.
+              widget.onLanguageChanged();
+            },
+          ),
+          Divider(),
           _header(S.sectionAbout),
-          const ListTile(
+          ListTile(
             leading: Icon(Icons.info_outline),
             title: Text(S.version),
             subtitle: Text(S.appVersion),
           ),
           ListTile(
-            leading: const Icon(Icons.code),
-            title: const Text(S.sourceCode),
-            subtitle: const Text(S.githubUrl),
-            trailing: const Icon(Icons.copy),
+            leading: Icon(Icons.code),
+            title: Text(S.sourceCode),
+            subtitle: Text(S.githubUrl),
+            trailing: Icon(Icons.copy),
             onTap: () async {
-              await Clipboard.setData(const ClipboardData(text: S.githubUrl));
+              await Clipboard.setData(ClipboardData(text: S.githubUrl));
               _snack(S.copied);
             },
           ),

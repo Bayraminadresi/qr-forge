@@ -1,28 +1,38 @@
-<p align="center"><img src="docs/logo.svg" width="128" alt="QR Atölye logo"></p>
+<p align="center"><img src="docs/logo.svg" width="128" alt="QR Forge logo"></p>
 
-# QR Atölye
+# QR Forge
 
-An Android app that turns a link (or any text) into a QR code instantly and **entirely on the device**. Customize the data pattern, corner (eye) style, colors and an optional center logo, then save it to the gallery as a PNG or share it.
+An Android app that turns a link (or any text) into a QR code instantly and **entirely on the device**. Customize the pattern, corners, colors, a center logo and a "Scan me" caption, make Wi-Fi QR codes, scan QR codes with the camera, and save or share the result as PNG, JPG or SVG.
 
-> Screenshots: _(coming soon)_
+**No internet permission. No ads. No tracking. Open source.**
+
+## Download
+
+Get the APK from the [latest release](https://github.com/Bayraminadresi/qr-forge/releases/latest):
+
+| APK | For | Size |
+|---|---|---|
+| [**QR-Forge-arm64-v8a.apk**](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-arm64-v8a.apk) | Almost every phone from the last ~8 years (**pick this one if unsure**) | ~18 MB |
+| [QR-Forge-armeabi-v7a.apk](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-armeabi-v7a.apk) | Older 32-bit phones | ~16 MB |
+| [QR-Forge-universal.apk](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-universal.apk) | Any device (all architectures in one file) | ~50 MB |
+| [QR-Forge-x86_64.apk](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-x86_64.apk) | Emulators / Chromebooks | ~19 MB |
+
+Requires Android 11 or newer. Your phone will ask you to allow installing apps from your browser or file manager the first time.
 
 ## Features
 - Instant QR generation as you type, with no network requests
-- Paste from the clipboard, or send a link from any app via **Share → QR Atölye**
+- Paste from the clipboard, or send a link from any app via **Share → QR Forge**
 - 4 data patterns (Square, Rounded, Dots, Fluid) and 3 eye styles (Square, Rounded, Circle)
 - Foreground/background colors (16-color palette + hex input) with low-contrast and inverted-color warnings
 - Center logo (error correction automatically switches to level H when a logo is added)
-- Save or share as PNG or JPG (512 / 1024 / 2048 px) or as a vector SVG; type and size pickers sit right on the Create screen
-- PNG/JPG go to the gallery album; SVG uses the system "Save as" dialog (no storage permission)
-- Material 3 interface that follows the system light/dark theme
-- On-device history (searchable, can be turned off and cleared)
-- **Wi-Fi QR:** enter network name, password and security (WPA/WEP/open, hidden network); scanning the code joins the network
 - **"Scan me" frame:** optional caption label below the QR (PNG, JPG and SVG)
-- **First-run tour:** a short 4-page introduction (can be replayed from Settings)
-- **Share the app:** send the GitHub link, or the installed APK itself (works offline via Quick Share / Bluetooth)
+- **Wi-Fi QR:** enter network name, password and security (WPA/WEP/open, hidden network); scanning the code joins the network
 - **QR scanner:** read QR codes with the camera (open-source ZXing, fully offline); open links, copy text or Wi-Fi passwords, or turn the result into a new QR
-
-The app UI is in Turkish.
+- Save or share as PNG or JPG (512 / 1024 / 2048 px) or as a vector SVG; PNG/JPG go to the gallery, SVG uses the system "Save as" dialog (no storage permission)
+- On-device history (searchable, can be turned off and cleared)
+- **English and Turkish UI:** chosen on the first-run tour (English by default) and changeable in Settings
+- **First-run tour** (replayable from Settings) and **Share the app** (link, or the APK itself offline via Quick Share / Bluetooth)
+- Material 3 design that follows the system light/dark theme
 
 ## Privacy: no internet permission
 The release APK's manifest contains **neither** `android.permission.INTERNET` **nor** `android.permission.ACCESS_NETWORK_STATE`. The app cannot make any network request, and it ships no ads, analytics or crash-reporting SDKs. Your links, history and logos never leave the device.
@@ -31,15 +41,15 @@ The release APK's manifest contains **neither** `android.permission.INTERNET` **
 Using `aapt` from the Android SDK `build-tools`:
 
 ```
-aapt dump permissions app-release.apk
+aapt dump permissions QR-Forge-arm64-v8a.apk
 ```
 
 Expected output (no INTERNET):
 
 ```
-package: com.qratolye.qr_atolye
-permission: com.qratolye.qr_atolye.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-uses-permission: name='com.qratolye.qr_atolye.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+package: io.github.bayraminadresi.qrforge
+permission: io.github.bayraminadresi.qrforge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='io.github.bayraminadresi.qrforge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
 uses-permission: name='android.permission.CAMERA'
 ```
 
@@ -63,22 +73,10 @@ Requirements: Flutter (stable) and the Android SDK. Minimum Android version: 11 
 ```
 flutter pub get
 flutter test
-flutter build apk --release
-```
-
-The APK is written to `build/app/outputs/flutter-apk/app-release.apk` (~49 MB, contains all three CPU architectures).
-
-For a much smaller download, build one APK per architecture:
-
-```
 flutter build apk --release --split-per-abi
 ```
 
-| APK | Size |
-|---|---|
-| `app-arm64-v8a-release.apk` (almost all modern phones) | ~17.7 MB |
-| `app-armeabi-v7a-release.apk` (older 32-bit phones) | ~15.4 MB |
-| `app-x86_64-release.apk` (emulators / Chromebooks) | ~18.8 MB |
+APKs are written to `build/app/outputs/flutter-apk/`. Release builds are signed with the key referenced by `android/key.properties` (not in git); without that file they fall back to the debug key.
 
 ## Packages used
 `qr` (QR matrix), `sqflite`, `path`, `path_provider`, `shared_preferences`, `image_picker`, `gal`, `share_plus`. QR rendering is done by the app's own `CustomPainter`. Android side: `com.journeyapps:zxing-android-embedded` (scanner).

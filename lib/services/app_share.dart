@@ -19,7 +19,7 @@ class AppShare {
     final source = await _channel.invokeMethod<String>('apkPath');
     if (source == null) throw StateError('APK path not available');
     final dir = await getTemporaryDirectory();
-    final target = File(p.join(dir.path, 'QR_Atolye_${S.appVersion}.apk'));
+    final target = File(p.join(dir.path, 'QR_Forge_${S.appVersion}.apk'));
     await File(source).copy(target.path);
     await SharePlus.instance.share(ShareParams(
       files: [XFile(target.path, mimeType: 'application/vnd.android.package-archive')],

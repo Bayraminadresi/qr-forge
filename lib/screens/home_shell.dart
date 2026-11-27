@@ -71,13 +71,17 @@ class HomeShellState extends State<HomeShell> {
             settings: widget.settings,
             editor: widget.editor,
             history: widget.history,
+            onLanguageChanged: () {
+              setState(() {});
+              _historyKey.currentState?.refresh();
+            },
           ),
         ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: _select,
-        destinations: const [
+        destinations: [
           NavigationDestination(icon: Icon(Icons.qr_code_2), label: S.tabCreate),
           NavigationDestination(icon: Icon(Icons.history), label: S.tabHistory),
           NavigationDestination(icon: Icon(Icons.settings), label: S.tabSettings),

@@ -3,7 +3,7 @@
     <!-- Camera is optional: the app still installs on devices without one. -->
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
-        android:label="QR Atölye"
+        android:label="QR Forge"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <!-- ZXing scanner screen: follow the phone's rotation instead of forcing landscape. -->

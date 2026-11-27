@@ -18,15 +18,15 @@ Future<void> main() async {
     await LogoStore.cleanupOrphans(history);
   } catch (_) {}
   final editor = EditorState(settings);
-  runApp(QrAtolyeApp(settings: settings, history: history, editor: editor));
+  runApp(QrForgeApp(settings: settings, history: history, editor: editor));
 }
 
-class QrAtolyeApp extends StatelessWidget {
+class QrForgeApp extends StatelessWidget {
   final SettingsService settings;
   final HistoryDb history;
   final EditorState editor;
 
-  const QrAtolyeApp({
+  const QrForgeApp({
     super.key,
     required this.settings,
     required this.history,
@@ -54,6 +54,7 @@ class QrAtolyeApp extends StatelessWidget {
           ? _home()
           : Builder(
               builder: (context) => OnboardingScreen(
+                settings: settings,
                 onDone: () async {
                   await settings.setOnboardingDone(true);
                   if (!context.mounted) return;

@@ -97,12 +97,12 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text(S.logoFailed)));
+          .showSnackBar(SnackBar(content: Text(S.logoFailed)));
     }
   }
 
   Widget _title(String text) => Padding(
-        padding: const EdgeInsets.only(top: 16, bottom: 8),
+        padding: EdgeInsets.only(top: 16, bottom: 8),
         child: Text(text, style: Theme.of(context).textTheme.titleMedium),
       );
 
@@ -114,13 +114,13 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
   }) {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: EdgeInsets.only(right: 8),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Container(
           width: 88,
-          padding: const EdgeInsets.all(8),
+          padding: EdgeInsets.all(8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
@@ -135,7 +135,7 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
                 style: style.copyWith(caption: ''),
                 size: 64,
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: 4),
               Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
             ],
           ),
@@ -178,13 +178,13 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
               ),
           ],
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         SizedBox(
           width: 200,
           child: TextField(
             controller: foreground ? _fgHex : _bgHex,
             maxLength: 6,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               prefixText: '#',
               hintText: S.hexHint,
               border: OutlineInputBorder(),
@@ -204,20 +204,20 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
       listenable: editor,
       builder: (context, _) {
         final style = editor.style;
-        const patternNames = {
+        final patternNames = {
           DataPattern.square: S.patternSquare,
           DataPattern.rounded: S.patternRounded,
           DataPattern.dots: S.patternDots,
           DataPattern.fluid: S.patternFluid,
         };
-        const eyeNames = {
+        final eyeNames = {
           EyeStyle.square: S.eyeSquare,
           EyeStyle.rounded: S.eyeRounded,
           EyeStyle.circle: S.eyeCircle,
         };
         return ListView(
           controller: widget.scrollController,
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 32),
           children: [
             _title(S.templates),
             SingleChildScrollView(
@@ -270,20 +270,20 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
               decoration: InputDecoration(
                 hintText: S.captionHint,
                 helperText: S.captionHelper,
-                border: const OutlineInputBorder(),
+                border: OutlineInputBorder(),
                 isDense: true,
-                prefixIcon: const Icon(Icons.short_text),
+                prefixIcon: Icon(Icons.short_text),
                 suffixIcon: style.hasCaption
                     ? IconButton(
                         tooltip: S.removeLogo,
-                        icon: const Icon(Icons.close),
+                        icon: Icon(Icons.close),
                         onPressed: () => _setCaption(''),
                       )
                     : null,
               ),
               onChanged: _setCaption,
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Wrap(
               spacing: 8,
               runSpacing: 4,
@@ -306,24 +306,24 @@ class _StyleSheetBodyState extends State<_StyleSheetBody> {
               children: [
                 FilledButton.tonalIcon(
                   onPressed: _addLogo,
-                  icon: const Icon(Icons.image_outlined),
+                  icon: Icon(Icons.image_outlined),
                   label: Text(editor.logoPath == null ? S.addLogo : S.changeLogo),
                 ),
                 if (editor.logoPath != null)
                   TextButton.icon(
                     onPressed: editor.clearLogo,
-                    icon: const Icon(Icons.delete_outline),
-                    label: const Text(S.removeLogo),
+                    icon: Icon(Icons.delete_outline),
+                    label: Text(S.removeLogo),
                   ),
               ],
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
             Align(
               alignment: Alignment.centerLeft,
               child: OutlinedButton.icon(
                 onPressed: editor.resetStyle,
-                icon: const Icon(Icons.restart_alt),
-                label: const Text(S.resetStyle),
+                icon: Icon(Icons.restart_alt),
+                label: Text(S.resetStyle),
               ),
             ),
           ],

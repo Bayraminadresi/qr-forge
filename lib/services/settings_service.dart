@@ -1,12 +1,14 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/export_format.dart';
+import '../strings.dart';
 
 class SettingsService {
   static const _kExportSize = 'export_size';
   static const _kHistoryEnabled = 'history_enabled';
   static const _kExportFormat = 'export_format';
   static const _kOnboardingDone = 'onboarding_done';
+  static const _kLanguage = 'language';
   // No longer used: the "default style" setting was removed.
   static const _kLegacyDefaultStyle = 'default_style';
   static const List<int> exportSizes = [512, 1024, 2048];
@@ -30,6 +32,7 @@ class SettingsService {
     _historyEnabled = prefs.getBool(_kHistoryEnabled) ?? true;
     _exportFormat = ExportFormat.fromName(prefs.getString(_kExportFormat));
     _onboardingDone = prefs.getBool(_kOnboardingDone) ?? false;
+    S.lang = prefs.getString(_kLanguage) == AppLang.tr.name ? AppLang.tr : AppLang.en;
     if (prefs.containsKey(_kLegacyDefaultStyle)) {
       await prefs.remove(_kLegacyDefaultStyle);
     }
@@ -48,6 +51,14 @@ class SettingsService {
   Future<void> setHistoryEnabled(bool value) async {
     _historyEnabled = value;
     await _prefs?.setBool(_kHistoryEnabled, value);
+  }
+
+  AppLang get language => S.lang;
+
+  /// Also switches [S.lang] so new builds use the chosen language.
+  Future<void> setLanguage(AppLang value) async {
+    S.lang = value;
+    await _prefs?.setString(_kLanguage, value.name);
   }
 
   Future<void> setOnboardingDone(bool value) async {

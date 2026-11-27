@@ -1,17 +1,21 @@
 import 'package:flutter/painting.dart';
 
 import '../models/qr_style.dart';
+import '../strings.dart';
 
 class QrTemplate {
-  final String name;
+  /// Stable id; the shown name comes from [S.templateName].
+  final String id;
   final QrStyle style;
 
-  const QrTemplate(this.name, this.style);
+  const QrTemplate(this.id, this.style);
+
+  String get name => S.templateName(id);
 }
 
 const List<QrTemplate> qrTemplates = [
   QrTemplate(
-    'Klasik',
+    'classic',
     QrStyle(
       pattern: DataPattern.square,
       eye: EyeStyle.square,
@@ -20,7 +24,7 @@ const List<QrTemplate> qrTemplates = [
     ),
   ),
   QrTemplate(
-    'Yumuşak',
+    'soft',
     QrStyle(
       pattern: DataPattern.rounded,
       eye: EyeStyle.rounded,
@@ -29,7 +33,7 @@ const List<QrTemplate> qrTemplates = [
     ),
   ),
   QrTemplate(
-    'Nokta',
+    'dots',
     QrStyle(
       pattern: DataPattern.dots,
       eye: EyeStyle.circle,
@@ -38,7 +42,7 @@ const List<QrTemplate> qrTemplates = [
     ),
   ),
   QrTemplate(
-    'Akış',
+    'flow',
     QrStyle(
       pattern: DataPattern.fluid,
       eye: EyeStyle.rounded,

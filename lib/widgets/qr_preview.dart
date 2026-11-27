@@ -29,13 +29,13 @@ class QrPreview extends StatelessWidget {
         width: size,
         height: size,
         alignment: Alignment.center,
-        padding: const EdgeInsets.all(8),
+        padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey),
           borderRadius: BorderRadius.circular(8),
         ),
         child: size >= 120
-            ? const Text(
+            ? Text(
                 S.previewEmpty,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.grey),

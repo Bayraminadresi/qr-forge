@@ -54,24 +54,24 @@ class _ScanResultSheetState extends State<_ScanResultSheet> {
         children: [
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.wifi),
+            leading: Icon(Icons.wifi),
             title: Text(wifi.ssid.isEmpty ? '-' : wifi.ssid),
             subtitle: Text(S.wifiSsid),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.lock_outline),
+            leading: Icon(Icons.lock_outline),
             title: Text(wifi.security.label),
-            subtitle: const Text(S.scanSecurity),
+            subtitle: Text(S.scanSecurity),
           ),
           if (wifi.security != WifiSecurity.none)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.key),
+              leading: Icon(Icons.key),
               title: Text(_showPassword
                   ? wifi.password
                   : '•' * wifi.password.length.clamp(4, 16)),
-              subtitle: const Text(S.wifiPassword),
+              subtitle: Text(S.wifiPassword),
               trailing: IconButton(
                 tooltip: _showPassword ? S.wifiHidePassword : S.wifiShowPassword,
                 icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility),
@@ -79,7 +79,7 @@ class _ScanResultSheetState extends State<_ScanResultSheet> {
               ),
             ),
           if (wifi.hidden)
-            const ListTile(
+            ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.visibility_off_outlined),
               title: Text(S.wifiHidden),
@@ -89,7 +89,7 @@ class _ScanResultSheetState extends State<_ScanResultSheet> {
     } else {
       body = Card.outlined(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16),
           child: SelectableText(text, style: theme.textTheme.bodyLarge),
         ),
       );
@@ -97,7 +97,7 @@ class _ScanResultSheetState extends State<_ScanResultSheet> {
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -111,7 +111,7 @@ class _ScanResultSheetState extends State<_ScanResultSheet> {
                           : Icons.notes,
                   color: theme.colorScheme.primary,
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 Text(
                   wifi != null
                       ? S.scanTypeWifi
@@ -122,9 +122,9 @@ class _ScanResultSheetState extends State<_ScanResultSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             body,
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -135,36 +135,36 @@ class _ScanResultSheetState extends State<_ScanResultSheet> {
                       final ok = await QrScanner.openUrl(text.trim());
                       if (!ok && context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text(S.scanOpenFailed)),
+                          SnackBar(content: Text(S.scanOpenFailed)),
                         );
                       }
                     },
-                    icon: const Icon(Icons.open_in_browser),
-                    label: const Text(S.scanOpen),
+                    icon: Icon(Icons.open_in_browser),
+                    label: Text(S.scanOpen),
                   ),
                 if (wifi != null && wifi.security != WifiSecurity.none)
                   FilledButton.icon(
                     onPressed: () => _copy(wifi.password, S.scanPasswordCopied),
-                    icon: const Icon(Icons.key),
-                    label: const Text(S.scanCopyPassword),
+                    icon: Icon(Icons.key),
+                    label: Text(S.scanCopyPassword),
                   ),
                 FilledButton.tonalIcon(
                   onPressed: () => _copy(text, S.scanCopied),
-                  icon: const Icon(Icons.copy),
-                  label: const Text(S.scanCopy),
+                  icon: Icon(Icons.copy),
+                  label: Text(S.scanCopy),
                 ),
                 FilledButton.tonalIcon(
                   onPressed: () => SharePlus.instance.share(ShareParams(text: text)),
-                  icon: const Icon(Icons.share),
-                  label: const Text(S.share),
+                  icon: Icon(Icons.share),
+                  label: Text(S.share),
                 ),
                 OutlinedButton.icon(
                   onPressed: () {
                     widget.editor.setText(text);
                     Navigator.pop(context);
                   },
-                  icon: const Icon(Icons.edit),
-                  label: const Text(S.scanEdit),
+                  icon: Icon(Icons.edit),
+                  label: Text(S.scanEdit),
                 ),
               ],
             ),

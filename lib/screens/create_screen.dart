@@ -40,7 +40,7 @@ class _CreateScreenState extends State<CreateScreen> {
   final TextEditingController _wifiPassword = TextEditingController();
   bool _busy = false;
   _InputMode _mode = _InputMode.text;
-  WifiConfig _wifi = const WifiConfig();
+  WifiConfig _wifi = WifiConfig();
   bool _showPassword = false;
 
   EditorState get editor => widget.editor;
@@ -116,32 +116,32 @@ class _CreateScreenState extends State<CreateScreen> {
           decoration: InputDecoration(
             labelText: S.inputLabel,
             hintText: S.inputHint,
-            prefixIcon: const Icon(Icons.link),
-            border: const OutlineInputBorder(),
+            prefixIcon: Icon(Icons.link),
+            border: OutlineInputBorder(),
             filled: true,
             suffixIcon: editor.text.isEmpty
                 ? null
                 : IconButton(
                     tooltip: S.clear,
-                    icon: const Icon(Icons.close),
+                    icon: Icon(Icons.close),
                     onPressed: () => editor.setText(''),
                   ),
           ),
           onChanged: editor.setText,
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         Row(
           children: [
             FilledButton.tonalIcon(
               onPressed: _paste,
-              icon: const Icon(Icons.content_paste),
-              label: const Text(S.paste),
+              icon: Icon(Icons.content_paste),
+              label: Text(S.paste),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
             TextButton.icon(
               onPressed: editor.text.isEmpty ? null : () => editor.setText(''),
-              icon: const Icon(Icons.clear_all),
-              label: const Text(S.clear),
+              icon: Icon(Icons.clear_all),
+              label: Text(S.clear),
             ),
           ],
         ),
@@ -156,7 +156,7 @@ class _CreateScreenState extends State<CreateScreen> {
       children: [
         TextField(
           controller: _ssid,
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             labelText: S.wifiSsid,
             hintText: S.wifiSsidHint,
             prefixIcon: Icon(Icons.wifi),
@@ -165,7 +165,7 @@ class _CreateScreenState extends State<CreateScreen> {
           ),
           onChanged: (v) => _updateWifi(_wifi.copyWith(ssid: v)),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         SegmentedButton<WifiSecurity>(
           showSelectedIcon: false,
           segments: [
@@ -175,7 +175,7 @@ class _CreateScreenState extends State<CreateScreen> {
           selected: {_wifi.security},
           onSelectionChanged: (v) => _updateWifi(_wifi.copyWith(security: v.first)),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         TextField(
           controller: _wifiPassword,
           enabled: !noPass,
@@ -184,8 +184,8 @@ class _CreateScreenState extends State<CreateScreen> {
           enableSuggestions: false,
           decoration: InputDecoration(
             labelText: S.wifiPassword,
-            prefixIcon: const Icon(Icons.key),
-            border: const OutlineInputBorder(),
+            prefixIcon: Icon(Icons.key),
+            border: OutlineInputBorder(),
             filled: true,
             suffixIcon: IconButton(
               tooltip: _showPassword ? S.wifiHidePassword : S.wifiShowPassword,
@@ -197,8 +197,8 @@ class _CreateScreenState extends State<CreateScreen> {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text(S.wifiHidden),
-          subtitle: const Text(S.wifiHiddenSub),
+          title: Text(S.wifiHidden),
+          subtitle: Text(S.wifiHiddenSub),
           value: _wifi.hidden,
           onChanged: (v) => _updateWifi(_wifi.copyWith(hidden: v)),
         ),
@@ -276,7 +276,7 @@ class _CreateScreenState extends State<CreateScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.error_outline, color: scheme.error, size: 40),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 S.tooLong,
                 textAlign: TextAlign.center,
@@ -304,11 +304,11 @@ class _CreateScreenState extends State<CreateScreen> {
     final scheme = theme.colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: const Text(S.appName),
+        title: Text(S.appName),
         actions: [
           IconButton(
             tooltip: S.scan,
-            icon: const Icon(Icons.qr_code_scanner),
+            icon: Icon(Icons.qr_code_scanner),
             onPressed: () => scanAndShow(context, editor),
           ),
         ],
@@ -324,10 +324,10 @@ class _CreateScreenState extends State<CreateScreen> {
               final previewSize =
                   math.min((constraints.maxWidth - 64) * 0.9, 360.0);
               return ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
                   SegmentedButton<_InputMode>(
-                    segments: const [
+                    segments: [
                       ButtonSegment(
                         value: _InputMode.text,
                         icon: Icon(Icons.link),
@@ -342,21 +342,21 @@ class _CreateScreenState extends State<CreateScreen> {
                     selected: {_mode},
                     onSelectionChanged: (v) => _setMode(v.first),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   if (_mode == _InputMode.text) _textInput() else _wifiInput(),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   Card.outlined(
                     child: Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: EdgeInsets.all(16),
                       child: Center(child: _preview(previewSize)),
                     ),
                   ),
                   if (warnings.isNotEmpty) ...[
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Card.filled(
                       color: scheme.tertiaryContainer,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        padding: EdgeInsets.symmetric(vertical: 4),
                         child: Column(
                           children: [
                             for (final w in warnings)
@@ -380,9 +380,9 @@ class _CreateScreenState extends State<CreateScreen> {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   Text(S.fileTypeLabel, style: theme.textTheme.titleSmall),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   SegmentedButton<ExportFormat>(
                     showSelectedIcon: false,
                     segments: [
@@ -395,9 +395,9 @@ class _CreateScreenState extends State<CreateScreen> {
                       if (mounted) setState(() {});
                     },
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   Text(S.exportSizeLabel, style: theme.textTheme.titleSmall),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   SegmentedButton<int>(
                     showSelectedIcon: false,
                     segments: [
@@ -412,7 +412,7 @@ class _CreateScreenState extends State<CreateScreen> {
                           }
                         : null,
                   ),
-                  const SizedBox(height: 6),
+                  SizedBox(height: 6),
                   Text(
                     format.isRaster
                         ? S.fileInfo(
@@ -426,39 +426,39 @@ class _CreateScreenState extends State<CreateScreen> {
                       color: scheme.onSurfaceVariant,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
+                      minimumSize: Size.fromHeight(48),
                     ),
                     onPressed: () => showStyleSheet(context, editor),
-                    icon: const Icon(Icons.palette_outlined),
-                    label: const Text(S.style),
+                    icon: Icon(Icons.palette_outlined),
+                    label: Text(S.style),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
                         child: FilledButton.icon(
                           style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(48),
+                            minimumSize: Size.fromHeight(48),
                           ),
                           onPressed:
                               canExport ? () => _export(share: false) : null,
-                          icon: const Icon(Icons.download),
-                          label: const Text(S.save),
+                          icon: Icon(Icons.download),
+                          label: Text(S.save),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       Expanded(
                         child: FilledButton.tonalIcon(
                           style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(48),
+                            minimumSize: Size.fromHeight(48),
                           ),
                           onPressed:
                               canExport ? () => _export(share: true) : null,
-                          icon: const Icon(Icons.share),
-                          label: const Text(S.share),
+                          icon: Icon(Icons.share),
+                          label: Text(S.share),
                         ),
                       ),
                     ],
