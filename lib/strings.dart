@@ -102,15 +102,38 @@ class S {
 
   // Settings
   static const String sectionHistory = 'Geçmiş';
-  static const String sectionDefaultStyle = 'Varsayılan stil';
+  static const String sectionApp = 'Uygulama';
   static const String sectionAbout = 'Hakkında';
   static const String keepHistory = 'Geçmişi tut';
   static const String keepHistorySub = 'Kapalıyken yeni QR kodlar geçmişe eklenmez';
   static const String deleteHistory = 'Geçmişi sil';
-  static const String makeDefault = 'Mevcut stili varsayılan yap';
-  static const String madeDefault = 'Mevcut stil varsayılan yapıldı';
-  static const String resetDefault = 'Varsayılan stili sıfırla';
-  static const String defaultReset = 'Varsayılan stil sıfırlandı';
+  static const String shareApp = 'Uygulamayı paylaş';
+  static const String shareAppSub = 'QR Atölye\'yi arkadaşlarına gönder';
+  static const String shareAppLink = 'Bağlantıyı paylaş';
+  static const String shareAppLinkSub = 'GitHub sayfasının adresini gönderir';
+  static const String shareAppApk = 'Kurulum dosyasını (APK) paylaş';
+  static const String shareAppApkSub = 'İnternetsiz: Quick Share veya Bluetooth ile gönderilebilir';
+  static const String shareAppText =
+      'QR Atölye: linkleri internetsiz QR koda çeviren, reklamsız ve açık kaynak '
+      'Android uygulaması. $githubUrl';
+  static const String showTour = 'Tanıtımı tekrar göster';
+
+  // Onboarding
+  static const String tourSkip = 'Atla';
+  static const String tourNext = 'İleri';
+  static const String tourStart = 'Başla';
+  static const String tour1Title = 'Linkini yapıştır, QR hazır';
+  static const String tour1Text =
+      'Yazdıkça QR kod anında oluşur. Başka bir uygulamada Paylaş → QR Atölye ile de link gönderebilirsin.';
+  static const String tour2Title = 'Tarzını seç';
+  static const String tour2Text =
+      'Stil panelinden desen, köşe, renk, ortaya logo ve "Beni tara" gibi bir çerçeve yazısı ekle.';
+  static const String tour3Title = 'Wi-Fi ve tarama';
+  static const String tour3Text =
+      'Wi-Fi bilgilerinden misafirlerin tek dokunuşla bağlanacağı bir QR yap. Sağ üstteki simgeyle QR kodları tara.';
+  static const String tour4Title = 'Kaydet, paylaş, gizli kalsın';
+  static const String tour4Text =
+      'PNG, JPG veya SVG olarak kaydet ya da paylaş. Uygulamanın internet izni yok; her şey cihazında kalır.';
   static const String version = 'Sürüm';
   static const String sourceCode = 'Kaynak kod';
   static const String copied = 'Link panoya kopyalandı';

@@ -84,6 +84,7 @@ class MainActivity : FlutterActivity() {
                         @Suppress("DEPRECATION")
                         startActivityForResult(options.createScanIntent(this), SCAN_REQUEST)
                     }
+                    "apkPath" -> result.success(applicationInfo.sourceDir)
                     "openUrl" -> {
                         val url = call.argument<String>("url")
                         try {

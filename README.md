@@ -18,6 +18,8 @@ An Android app that turns a link (or any text) into a QR code instantly and **en
 - On-device history (searchable, can be turned off and cleared)
 - **Wi-Fi QR:** enter network name, password and security (WPA/WEP/open, hidden network); scanning the code joins the network
 - **"Scan me" frame:** optional caption label below the QR (PNG, JPG and SVG)
+- **First-run tour:** a short 4-page introduction (can be replayed from Settings)
+- **Share the app:** send the GitHub link, or the installed APK itself (works offline via Quick Share / Bluetooth)
 - **QR scanner:** read QR codes with the camera (open-source ZXing, fully offline); open links, copy text or Wi-Fi passwords, or turn the result into a new QR
 
 The app UI is in Turkish.

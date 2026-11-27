@@ -31,13 +31,22 @@ void main() {
     expect(e.tooLong, isTrue);
   });
 
-  test('resetStyle returns to the default from settings', () async {
-    final custom = QrStyle.defaults.copyWith(pattern: DataPattern.dots);
-    await settings.setDefaultStyle(custom);
+  test('resetStyle returns to the built-in default style', () {
     final e = EditorState(settings);
-    expect(e.style, custom);
-    e.setStyle(QrStyle.defaults.copyWith(pattern: DataPattern.fluid));
+    expect(e.style, QrStyle.defaults);
+    e.setStyle(QrStyle.defaults.copyWith(pattern: DataPattern.fluid, caption: 'x'));
     e.resetStyle();
-    expect(e.style, custom);
+    expect(e.style, QrStyle.defaults);
+  });
+
+  test('legacy default_style key is removed; onboarding starts not done', () async {
+    SharedPreferences.setMockInitialValues({'default_style': '{"pattern":"dots"}'});
+    final s = SettingsService();
+    await s.load();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.containsKey('default_style'), isFalse);
+    expect(s.onboardingDone, isFalse);
+    await s.setOnboardingDone(true);
+    expect(prefs.getBool('onboarding_done'), isTrue);
   });
 }

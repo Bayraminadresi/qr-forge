@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../models/qr_style.dart';
+import '../services/app_share.dart';
 import '../services/history_db.dart';
 import '../services/logo_store.dart';
 import '../services/settings_service.dart';
 import '../state/editor_state.dart';
 import '../strings.dart';
+import 'onboarding_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   final SettingsService settings;
@@ -59,6 +60,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _snack(S.historyCleared);
   }
 
+  Future<void> _shareApp() async {
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.link),
+              title: const Text(S.shareAppLink),
+              subtitle: const Text(S.shareAppLinkSub),
+              onTap: () => Navigator.pop(context, 'link'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.android),
+              title: const Text(S.shareAppApk),
+              subtitle: const Text(S.shareAppApkSub),
+              onTap: () => Navigator.pop(context, 'apk'),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    try {
+      if (choice == 'link') await AppShare.shareLink();
+      if (choice == 'apk') await AppShare.shareApk();
+    } catch (_) {
+      _snack(S.shareFailed);
+    }
+  }
+
   Widget _header(String text) => Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
         child: Text(
@@ -92,22 +126,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: _deleteHistory,
           ),
           const Divider(),
-          _header(S.sectionDefaultStyle),
+          _header(S.sectionApp),
           ListTile(
-            leading: const Icon(Icons.bookmark_add_outlined),
-            title: const Text(S.makeDefault),
-            onTap: () async {
-              await settings.setDefaultStyle(widget.editor.style);
-              _snack(S.madeDefault);
-            },
+            leading: const Icon(Icons.share_outlined),
+            title: const Text(S.shareApp),
+            subtitle: const Text(S.shareAppSub),
+            onTap: _shareApp,
           ),
           ListTile(
-            leading: const Icon(Icons.restart_alt),
-            title: const Text(S.resetDefault),
-            onTap: () async {
-              await settings.setDefaultStyle(QrStyle.defaults);
-              _snack(S.defaultReset);
-            },
+            leading: const Icon(Icons.tour_outlined),
+            title: const Text(S.showTour),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => OnboardingScreen(
+                  onDone: () => Navigator.of(context).pop(),
+                ),
+              ),
+            ),
           ),
           const Divider(),
           _header(S.sectionAbout),

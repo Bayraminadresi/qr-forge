@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/home_shell.dart';
+import 'screens/onboarding_screen.dart';
 import 'services/history_db.dart';
 import 'services/logo_store.dart';
 import 'services/settings_service.dart';
@@ -49,7 +50,22 @@ class QrAtolyeApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: HomeShell(settings: settings, history: history, editor: editor),
+      home: settings.onboardingDone
+          ? _home()
+          : Builder(
+              builder: (context) => OnboardingScreen(
+                onDone: () async {
+                  await settings.setOnboardingDone(true);
+                  if (!context.mounted) return;
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (_) => _home()),
+                  );
+                },
+              ),
+            ),
     );
   }
+
+  Widget _home() =>
+      HomeShell(settings: settings, history: history, editor: editor);
 }

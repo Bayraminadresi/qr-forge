@@ -19,7 +19,7 @@ class EditorState extends ChangeNotifier {
   QrMatrix? matrix;
   bool tooLong = false;
 
-  EditorState(this.settings) : style = settings.defaultStyle;
+  EditorState(this.settings) : style = QrStyle.defaults;
 
   bool get canExport => matrix != null;
 
@@ -36,7 +36,7 @@ class EditorState extends ChangeNotifier {
   }
 
   void resetStyle() {
-    style = settings.defaultStyle;
+    style = QrStyle.defaults;
     notifyListeners();
   }
 
