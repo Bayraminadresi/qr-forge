@@ -45,6 +45,7 @@ If a row fails to scan: change only the related number (e.g. dot radius `0.42m`,
 - [ ] Saving the same QR twice → 1 history entry; changing the color and saving → 2 entries.
 - [ ] History: newest first, search filters, Delete and Clear all work.
 - [ ] Tapping a logo/colored history entry → Create tab shows the same link, style and logo; Share from the row menu works.
+- [ ] File type PNG / JPG / SVG: JPG lands in the gallery as image/jpeg (verified 2026-11-27, 1024 px); SVG opens the system Save-as dialog (verified opening) and the saved SVG scans; size picker is disabled for SVG.
 - [ ] Create screen: export size selector sits right above the Style button; 2048 → 2048 px PNG, choice is remembered after restart.
 - [ ] Settings (no export size or privacy section): history off → new saves are not added; "Make current style default" + restart → that style loads; Source code → copied to clipboard.
 - [ ] Chrome Share → QR Atölye (app closed and open) → link appears in the field and the QR shows.

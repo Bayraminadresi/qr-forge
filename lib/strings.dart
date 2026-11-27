@@ -13,8 +13,12 @@ class S {
   static const String inputLabel = 'Link veya metin';
   static const String inputHint = 'Linki yapıştır veya metin yaz';
   static const String exportSizeLabel = 'Kayıt boyutu';
-  static const String fileTypePng = 'PNG';
-  static String fileInfo(int px) => 'Kaydedilecek dosya: PNG · $px × $px px';
+  static const String fileTypeLabel = 'Dosya türü';
+  static String fileInfo(String type, int px) =>
+      'Kaydedilecek dosya: $type · $px × $px px';
+  static const String fileInfoSvg =
+      'Kaydedilecek dosya: SVG · vektör, her boyutta net. Kaydet, konum seçmeni ister.';
+  static const String savedFile = 'Dosya kaydedildi';
   static const String paste = 'Yapıştır';
   static const String clear = 'Temizle';
   static const String style = 'Stil';

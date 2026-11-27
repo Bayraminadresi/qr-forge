@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../models/export_format.dart';
 import '../qr/contrast.dart';
-import '../qr/qr_image_exporter.dart';
 import '../services/export_service.dart';
 import '../services/history_db.dart';
 import '../services/settings_service.dart';
@@ -83,30 +83,32 @@ class _CreateScreenState extends State<CreateScreen> {
     final style = editor.style;
     final logoPath = editor.logoPath;
     try {
-      final png = await renderQrPng(
+      final file = await ExportService.build(
         matrix: matrix,
         style: style,
-        logo: editor.logoImage,
+        logoImage: editor.logoImage,
+        logoPath: logoPath,
+        format: widget.settings.exportFormat,
         sizePx: widget.settings.exportSize,
       );
       bool ok;
       if (share) {
         try {
-          await ExportService.sharePng(png);
+          await ExportService.share(file);
           ok = true;
         } catch (_) {
           ok = false;
         }
+        if (!ok) _snack(S.shareFailed);
       } else {
-        ok = await ExportService.saveToGallery(png);
+        final r = await ExportService.save(file);
+        ok = r == SaveResult.savedToGallery || r == SaveResult.savedToFile;
+        if (r == SaveResult.savedToGallery) _snack(S.saved);
+        if (r == SaveResult.savedToFile) _snack(S.savedFile);
+        if (r == SaveResult.failed) _snack(S.saveFailed);
       }
       if (ok && widget.settings.historyEnabled) {
         await widget.history.upsert(text, style, logoPath);
-      }
-      if (share) {
-        if (!ok) _snack(S.shareFailed);
-      } else {
-        _snack(ok ? S.saved : S.saveFailed);
       }
     } catch (_) {
       _snack(share ? S.shareFailed : S.saveFailed);
@@ -159,6 +161,7 @@ class _CreateScreenState extends State<CreateScreen> {
         builder: (context, _) {
           final warnings = contrastWarnings(editor.style.fg, editor.style.bg);
           final canExport = editor.canExport && !_busy;
+          final format = widget.settings.exportFormat;
           return LayoutBuilder(
             builder: (context, constraints) {
               final previewSize =
@@ -242,21 +245,22 @@ class _CreateScreenState extends State<CreateScreen> {
                     ),
                   ],
                   const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          S.exportSizeLabel,
-                          style: theme.textTheme.titleSmall,
-                        ),
-                      ),
-                      Chip(
-                        avatar: const Icon(Icons.image_outlined, size: 18),
-                        label: const Text(S.fileTypePng),
-                        visualDensity: VisualDensity.compact,
-                      ),
+                  Text(S.fileTypeLabel, style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  SegmentedButton<ExportFormat>(
+                    showSelectedIcon: false,
+                    segments: [
+                      for (final f in ExportFormat.values)
+                        ButtonSegment(value: f, label: Text(f.label)),
                     ],
+                    selected: {format},
+                    onSelectionChanged: (v) async {
+                      await widget.settings.setExportFormat(v.first);
+                      if (mounted) setState(() {});
+                    },
                   ),
+                  const SizedBox(height: 16),
+                  Text(S.exportSizeLabel, style: theme.textTheme.titleSmall),
                   const SizedBox(height: 8),
                   SegmentedButton<int>(
                     showSelectedIcon: false,
@@ -265,14 +269,18 @@ class _CreateScreenState extends State<CreateScreen> {
                         ButtonSegment(value: s, label: Text('$s px')),
                     ],
                     selected: {widget.settings.exportSize},
-                    onSelectionChanged: (v) async {
-                      await widget.settings.setExportSize(v.first);
-                      if (mounted) setState(() {});
-                    },
+                    onSelectionChanged: format.isRaster
+                        ? (v) async {
+                            await widget.settings.setExportSize(v.first);
+                            if (mounted) setState(() {});
+                          }
+                        : null,
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    S.fileInfo(widget.settings.exportSize),
+                    format.isRaster
+                        ? S.fileInfo(format.label, widget.settings.exportSize)
+                        : S.fileInfoSvg,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),

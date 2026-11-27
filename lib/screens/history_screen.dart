@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import '../qr/qr_image_exporter.dart';
 import '../qr/qr_matrix.dart';
 import '../services/export_service.dart';
 import '../services/history_db.dart';
@@ -91,13 +90,15 @@ class HistoryScreenState extends State<HistoryScreen> {
       if (path != null && await File(path).exists()) {
         logo = await LogoStore.loadUiImage(path);
       }
-      final png = await renderQrPng(
+      final file = await ExportService.build(
         matrix: QrMatrix.build(e.text, hasLogo: logo != null),
         style: e.style,
-        logo: logo,
+        logoImage: logo,
+        logoPath: logo == null ? null : path,
+        format: widget.settings.exportFormat,
         sizePx: widget.settings.exportSize,
       );
-      await ExportService.sharePng(png);
+      await ExportService.share(file);
       if (widget.settings.historyEnabled) {
         await widget.history.upsert(e.text, e.style, e.logoPath);
         await refresh();

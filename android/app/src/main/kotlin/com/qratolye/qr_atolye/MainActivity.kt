@@ -1,13 +1,21 @@
 package com.qratolye.qr_atolye
 
+import android.app.Activity
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayOutputStream
 
 class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
     private var initialText: String? = null
+
+    // Pending "save as" request (Storage Access Framework, no permission needed).
+    private var pendingResult: MethodChannel.Result? = null
+    private var pendingBytes: ByteArray? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -22,6 +30,72 @@ class MainActivity : FlutterActivity() {
             }
         }
         channel = ch
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "qr_atolye/files")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "pngToJpg" -> {
+                        val png = call.argument<ByteArray>("bytes")
+                        val quality = call.argument<Int>("quality") ?: 95
+                        if (png == null) {
+                            result.error("ARG", "bytes missing", null)
+                            return@setMethodCallHandler
+                        }
+                        val bmp = BitmapFactory.decodeByteArray(png, 0, png.size)
+                        if (bmp == null) {
+                            result.error("DECODE", "PNG decode failed", null)
+                            return@setMethodCallHandler
+                        }
+                        val out = ByteArrayOutputStream()
+                        bmp.compress(Bitmap.CompressFormat.JPEG, quality, out)
+                        bmp.recycle()
+                        result.success(out.toByteArray())
+                    }
+                    "saveDocument" -> {
+                        val bytes = call.argument<ByteArray>("bytes")
+                        val name = call.argument<String>("name") ?: "qr"
+                        val mime = call.argument<String>("mime") ?: "application/octet-stream"
+                        if (bytes == null) {
+                            result.error("ARG", "bytes missing", null)
+                            return@setMethodCallHandler
+                        }
+                        pendingResult?.success("cancelled")
+                        pendingResult = result
+                        pendingBytes = bytes
+                        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = mime
+                            putExtra(Intent.EXTRA_TITLE, name)
+                        }
+                        @Suppress("DEPRECATION")
+                        startActivityForResult(intent, SAVE_REQUEST)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != SAVE_REQUEST) return
+        val result = pendingResult ?: return
+        val bytes = pendingBytes
+        pendingResult = null
+        pendingBytes = null
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null || bytes == null) {
+            result.success("cancelled")
+            return
+        }
+        try {
+            contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                ?: throw IllegalStateException("no stream")
+            result.success("saved")
+        } catch (e: Exception) {
+            result.success("failed")
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -38,5 +112,9 @@ class MainActivity : FlutterActivity() {
         if (intent.action != Intent.ACTION_SEND) return null
         if (intent.type != "text/plain") return null
         return intent.getStringExtra(Intent.EXTRA_TEXT)
+    }
+
+    companion object {
+        private const val SAVE_REQUEST = 4242
     }
 }
