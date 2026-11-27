@@ -10,7 +10,8 @@ An Android app that turns a link (or any text) into a QR code instantly and **en
 - 4 data patterns (Square, Rounded, Dots, Fluid) and 3 eye styles (Square, Rounded, Circle)
 - Foreground/background colors (16-color palette + hex input) with low-contrast and inverted-color warnings
 - Center logo (error correction automatically switches to level H when a logo is added)
-- Save or share as a 512 / 1024 / 2048 px PNG
+- Save or share as a 512 / 1024 / 2048 px PNG (size picker right on the Create screen)
+- Material 3 interface that follows the system light/dark theme
 - On-device history (searchable, can be turned off and cleared)
 
 The app UI is in Turkish.

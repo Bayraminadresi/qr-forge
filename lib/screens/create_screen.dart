@@ -115,30 +115,75 @@ class _CreateScreenState extends State<CreateScreen> {
     }
   }
 
+  Widget _preview(double size) {
+    final scheme = Theme.of(context).colorScheme;
+    if (editor.tooLong) {
+      return SizedBox(
+        width: size,
+        height: size,
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.error_outline, color: scheme.error, size: 40),
+              const SizedBox(height: 8),
+              Text(
+                S.tooLong,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: scheme.error),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: QrPreview(
+        matrix: editor.matrix,
+        style: editor.style,
+        logo: editor.logoImage,
+        size: size,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: ListenableBuilder(
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Scaffold(
+      appBar: AppBar(title: const Text(S.appName)),
+      body: ListenableBuilder(
         listenable: editor,
         builder: (context, _) {
           final warnings = contrastWarnings(editor.style.fg, editor.style.bg);
           final canExport = editor.canExport && !_busy;
           return LayoutBuilder(
             builder: (context, constraints) {
-              final previewSize = math.min(constraints.maxWidth * 0.8, 360.0);
+              final previewSize =
+                  math.min((constraints.maxWidth - 64) * 0.9, 360.0);
               return ListView(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  Text(S.appName, style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 12),
                   TextField(
                     controller: _controller,
                     minLines: 1,
                     maxLines: 4,
                     keyboardType: TextInputType.multiline,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
+                      labelText: S.inputLabel,
                       hintText: S.inputHint,
-                      border: OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.link),
+                      border: const OutlineInputBorder(),
+                      filled: true,
+                      suffixIcon: editor.text.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: S.clear,
+                              icon: const Icon(Icons.close),
+                              onPressed: () => editor.setText(''),
+                            ),
                     ),
                     onChanged: editor.setText,
                   ),
@@ -152,74 +197,99 @@ class _CreateScreenState extends State<CreateScreen> {
                       ),
                       const SizedBox(width: 8),
                       TextButton.icon(
-                        onPressed: () => editor.setText(''),
-                        icon: const Icon(Icons.clear),
+                        onPressed: editor.text.isEmpty
+                            ? null
+                            : () => editor.setText(''),
+                        icon: const Icon(Icons.clear_all),
                         label: const Text(S.clear),
                       ),
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Center(
-                    child: editor.tooLong
-                        ? SizedBox(
-                            width: previewSize,
-                            height: previewSize,
-                            child: Center(
-                              child: Text(
-                                S.tooLong,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Theme.of(context).colorScheme.error,
+                  Card.outlined(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Center(child: _preview(previewSize)),
+                    ),
+                  ),
+                  if (warnings.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Card.filled(
+                      color: scheme.tertiaryContainer,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Column(
+                          children: [
+                            for (final w in warnings)
+                              ListTile(
+                                dense: true,
+                                leading: Icon(
+                                  Icons.warning_amber_rounded,
+                                  color: scheme.onTertiaryContainer,
+                                ),
+                                title: Text(
+                                  w == ContrastWarning.low
+                                      ? S.warnLowContrast
+                                      : S.warnInverted,
+                                  style: TextStyle(
+                                    color: scheme.onTertiaryContainer,
+                                  ),
                                 ),
                               ),
-                            ),
-                          )
-                        : QrPreview(
-                            matrix: editor.matrix,
-                            style: editor.style,
-                            logo: editor.logoImage,
-                            size: previewSize,
-                          ),
-                  ),
-                  const SizedBox(height: 8),
-                  for (final w in warnings)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(Icons.warning_amber, color: Colors.orange),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              w == ContrastWarning.low
-                                  ? S.warnLowContrast
-                                  : S.warnInverted,
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
+                  ],
                   const SizedBox(height: 16),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
+                  Text(S.exportSizeLabel, style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  SegmentedButton<int>(
+                    showSelectedIcon: false,
+                    segments: [
+                      for (final s in SettingsService.exportSizes)
+                        ButtonSegment(value: s, label: Text('$s px')),
+                    ],
+                    selected: {widget.settings.exportSize},
+                    onSelectionChanged: (v) async {
+                      await widget.settings.setExportSize(v.first);
+                      if (mounted) setState(() {});
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    onPressed: () => showStyleSheet(context, editor),
+                    icon: const Icon(Icons.palette_outlined),
+                    label: const Text(S.style),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
                     children: [
-                      OutlinedButton.icon(
-                        onPressed: () => showStyleSheet(context, editor),
-                        icon: const Icon(Icons.palette_outlined),
-                        label: const Text(S.style),
+                      Expanded(
+                        child: FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48),
+                          ),
+                          onPressed:
+                              canExport ? () => _export(share: false) : null,
+                          icon: const Icon(Icons.download),
+                          label: const Text(S.save),
+                        ),
                       ),
-                      FilledButton.icon(
-                        onPressed: canExport ? () => _export(share: false) : null,
-                        icon: const Icon(Icons.download),
-                        label: const Text(S.save),
-                      ),
-                      FilledButton.icon(
-                        onPressed: canExport ? () => _export(share: true) : null,
-                        icon: const Icon(Icons.share),
-                        label: const Text(S.share),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: FilledButton.tonalIcon(
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48),
+                          ),
+                          onPressed:
+                              canExport ? () => _export(share: true) : null,
+                          icon: const Icon(Icons.share),
+                          label: const Text(S.share),
+                        ),
                       ),
                     ],
                   ),

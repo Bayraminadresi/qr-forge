@@ -149,14 +149,11 @@ class HistoryScreenState extends State<HistoryScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: TextField(
+            child: SearchBar(
               controller: _search,
-              decoration: const InputDecoration(
-                hintText: S.searchHint,
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
-                isDense: true,
-              ),
+              hintText: S.searchHint,
+              leading: const Icon(Icons.search),
+              elevation: const WidgetStatePropertyAll(0),
               onChanged: (_) => refresh(),
             ),
           ),

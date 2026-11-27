@@ -38,6 +38,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        icon: const Icon(Icons.delete_forever_outlined),
         title: const Text(S.deleteHistory),
         content: const Text(S.clearAllConfirm),
         actions: [
@@ -58,30 +59,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _snack(S.historyCleared);
   }
 
+  Widget _header(String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        child: Text(
+          text,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text(S.tabSettings)),
       body: ListView(
         children: [
-          ListTile(
-            title: const Text(S.exportSize),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: SegmentedButton<int>(
-                segments: [
-                  for (final s in SettingsService.exportSizes)
-                    ButtonSegment(value: s, label: Text('$s')),
-                ],
-                selected: {settings.exportSize},
-                onSelectionChanged: (v) async {
-                  await settings.setExportSize(v.first);
-                  setState(() {});
-                },
-              ),
-            ),
-          ),
+          _header(S.sectionHistory),
           SwitchListTile(
+            secondary: const Icon(Icons.history),
             title: const Text(S.keepHistory),
             subtitle: const Text(S.keepHistorySub),
             value: settings.historyEnabled,
@@ -96,6 +92,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: _deleteHistory,
           ),
           const Divider(),
+          _header(S.sectionDefaultStyle),
           ListTile(
             leading: const Icon(Icons.bookmark_add_outlined),
             title: const Text(S.makeDefault),
@@ -113,11 +110,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
           ),
           const Divider(),
-          const ListTile(
-            leading: Icon(Icons.lock_outline),
-            title: Text(S.privacy),
-            subtitle: Text(S.privacyText),
-          ),
+          _header(S.sectionAbout),
           const ListTile(
             leading: Icon(Icons.info_outline),
             title: Text(S.version),

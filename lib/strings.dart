@@ -10,7 +10,9 @@ class S {
   static const String tabSettings = 'Ayarlar';
 
   // Create screen
+  static const String inputLabel = 'Link veya metin';
   static const String inputHint = 'Linki yapıştır veya metin yaz';
+  static const String exportSizeLabel = 'Kayıt boyutu';
   static const String paste = 'Yapıştır';
   static const String clear = 'Temizle';
   static const String style = 'Stil';
@@ -61,7 +63,9 @@ class S {
   static const String historyCleared = 'Geçmiş silindi';
 
   // Settings
-  static const String exportSize = 'Kayıt boyutu (px)';
+  static const String sectionHistory = 'Geçmiş';
+  static const String sectionDefaultStyle = 'Varsayılan stil';
+  static const String sectionAbout = 'Hakkında';
   static const String keepHistory = 'Geçmişi tut';
   static const String keepHistorySub = 'Kapalıyken yeni QR kodlar geçmişe eklenmez';
   static const String deleteHistory = 'Geçmişi sil';
@@ -69,14 +73,6 @@ class S {
   static const String madeDefault = 'Mevcut stil varsayılan yapıldı';
   static const String resetDefault = 'Varsayılan stili sıfırla';
   static const String defaultReset = 'Varsayılan stil sıfırlandı';
-  static const String privacy = 'Gizlilik';
-  static const String privacyText =
-      'QR Atölye internet izni olmadan çalışır. Yazdığın linkler, '
-      'geçmiş ve logolar yalnızca bu cihazda kalır; hiçbir sunucuya gönderilmez. '
-      'Uygulamada reklam, analitik veya çökme raporlama yoktur.\n\n'
-      'Doğrulamak için: APK dosyasında Android SDK ile '
-      '"aapt dump permissions app-release.apk" komutunu çalıştır. '
-      'Çıktıda android.permission.INTERNET bulunmaz.';
   static const String version = 'Sürüm';
   static const String sourceCode = 'Kaynak kod';
   static const String copied = 'Link panoya kopyalandı';
