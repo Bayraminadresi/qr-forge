@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="128" alt="QR Atölye logo"></p>
+
 # QR Atölye
 
 An Android app that turns a link (or any text) into a QR code instantly and **entirely on the device**. Customize the data pattern, corner (eye) style, colors and an optional center logo, then save it to the gallery as a PNG or share it.
@@ -56,7 +58,19 @@ flutter test
 flutter build apk --release
 ```
 
-The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk` (~49 MB, contains all three CPU architectures).
+
+For a much smaller download, build one APK per architecture:
+
+```
+flutter build apk --release --split-per-abi
+```
+
+| APK | Size |
+|---|---|
+| `app-arm64-v8a-release.apk` (almost all modern phones) | ~17.7 MB |
+| `app-armeabi-v7a-release.apk` (older 32-bit phones) | ~15.4 MB |
+| `app-x86_64-release.apk` (emulators / Chromebooks) | ~18.8 MB |
 
 ## Packages used
 `qr` (QR matrix), `sqflite`, `path`, `path_provider`, `shared_preferences`, `image_picker`, `gal`, `share_plus`. QR rendering is done by the app's own `CustomPainter`.
