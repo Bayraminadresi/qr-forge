@@ -1,78 +1,50 @@
-<p align="center"><img src="docs/logo.svg" width="128" alt="QR Forge logo"></p>
+<p align="center"><img src="docs/logo.svg" width="120" alt="QR Forge logo"></p>
 
-# QR Forge
+<h1 align="center">QR Forge</h1>
 
-An Android app that turns a link (or any text) into a QR code instantly and **entirely on the device**. Customize the pattern, corners, colors, a center logo and a "Scan me" caption, make Wi-Fi QR codes, scan QR codes with the camera, and save or share the result as PNG, JPG or SVG.
+<p align="center"><b>Create, style and scan QR codes on Android, completely offline.</b></p>
 
-**No internet permission. No ads. No tracking. Open source.**
+<p align="center"><a href="https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-arm64-v8a.apk"><b>⬇ Download QR-Forge-arm64-v8a.apk</b></a><br>Android 11+ · 18 MB</p>
 
-## Download
+---
 
-**[⬇ QR-Forge-arm64-v8a.apk](https://github.com/Bayraminadresi/qr-forge/releases/latest/download/QR-Forge-arm64-v8a.apk)** (~18 MB) from the [latest release](https://github.com/Bayraminadresi/qr-forge/releases/latest).
+QR Forge turns a link or any text into a QR code the moment you type it. You can make it look the way you want, save or share it as an image, and scan other QR codes with your camera. Everything happens on your phone: the app has **no internet permission**, no ads and no tracking.
 
-Works on almost every phone from the last ~8 years (64-bit ARM). Requires Android 11 or newer. Your phone will ask you to allow installing apps from your browser or file manager the first time.
+## What you can do
 
-## Features
-- Instant QR generation as you type, with no network requests
-- Paste from the clipboard, or send a link from any app via **Share → QR Forge**
-- 4 data patterns (Square, Rounded, Dots, Fluid) and 3 eye styles (Square, Rounded, Circle)
-- Foreground/background colors (16-color palette + hex input) with low-contrast and inverted-color warnings
-- Center logo (error correction automatically switches to level H when a logo is added)
-- **"Scan me" frame:** optional caption label below the QR (PNG, JPG and SVG)
-- **Wi-Fi QR:** enter network name, password and security (WPA/WEP/open, hidden network); scanning the code joins the network
-- **QR scanner:** read QR codes with the camera (open-source ZXing, fully offline); open links, copy text or Wi-Fi passwords, or turn the result into a new QR
-- Save or share as PNG or JPG (512 / 1024 / 2048 px) or as a vector SVG; PNG/JPG go to the gallery, SVG uses the system "Save as" dialog (no storage permission)
-- On-device history (searchable, can be turned off and cleared)
-- **English and Turkish UI:** chosen on the first-run tour (English by default) and changeable in Settings
-- **First-run tour** (replayable from Settings) and **Share the app** (link, or the APK itself offline via Quick Share / Bluetooth)
-- Material 3 design that follows the system light/dark theme
+**Create**
+- Paste a link, type text, or send a link to QR Forge from any app's *Share* menu.
+- Make a **Wi-Fi QR**: enter the network name and password, and guests join by scanning it.
 
-## Privacy: no internet permission
-The release APK's manifest contains **neither** `android.permission.INTERNET` **nor** `android.permission.ACCESS_NETWORK_STATE`. The app cannot make any network request, and it ships no ads, analytics or crash-reporting SDKs. Your links, history and logos never leave the device.
+**Style**
+- 4 patterns: Square, Rounded, Dots, Fluid · 3 corner styles: Square, Rounded, Circle
+- Any foreground and background color, with a warning when the contrast is too low to scan
+- Your own logo in the center
+- A caption frame below the code, like *"Scan me"*
+- 4 ready-made templates
 
-### Verify it yourself
-Using `aapt` from the Android SDK `build-tools`:
+**Save and share**
+- PNG or JPG in 512, 1024 or 2048 px, or SVG for print at any size
+- Saved to your gallery, or shared straight to WhatsApp, e-mail and other apps
+- A searchable history of the codes you made
 
-```
-aapt dump permissions QR-Forge-arm64-v8a.apk
-```
+**Scan**
+- Read QR codes with the camera: open links, copy text, or see a Wi-Fi network's password
 
-Expected output (no INTERNET):
+**Also**
+- English and Turkish, chosen on first launch
+- Light and dark theme that follows your phone
+- Share the app itself with friends, even without internet (Quick Share / Bluetooth)
 
-```
-package: io.github.bayraminadresi.qrforge
-permission: io.github.bayraminadresi.qrforge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-uses-permission: name='io.github.bayraminadresi.qrforge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
-uses-permission: name='android.permission.CAMERA'
-```
+## Privacy
+QR Forge cannot connect to the internet: the `INTERNET` permission is not in the app. The only permission it asks for is the camera, and only when you open the scanner. Your links, Wi-Fi passwords, logos and history never leave your device.
 
-(`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is an app-private permission that Android adds automatically to protect the app's internal broadcasts. `CAMERA` is used only by the QR scanner and is requested the first time you open it.)
-
-The scanner deliberately uses the open-source ZXing library instead of Google ML Kit, because ML Kit pulls in the INTERNET permission.
-
-The project runs this check with a single command (Windows):
-
-```
-powershell -File tool\check_permissions.ps1
-```
-
-The script builds the release APK and lists its permissions. It prints `FAIL` if INTERNET or ACCESS_NETWORK_STATE is present, otherwise `OK`.
-
-> Note: Flutter adds the INTERNET permission only to the `src/debug` and `src/profile` manifests for development; those never end up in the release APK.
-
-## Building
-Requirements: Flutter (stable) and the Android SDK. Minimum Android version: 11 (API 30).
+## Build from source
+Flutter (stable) and the Android SDK are required.
 
 ```
 flutter pub get
-flutter test
 flutter build apk --release --split-per-abi
 ```
 
-APKs are written to `build/app/outputs/flutter-apk/`. Release builds are signed with the key referenced by `android/key.properties` (not in git); without that file they fall back to the debug key.
-
-## Packages used
-`qr` (QR matrix), `sqflite`, `path`, `path_provider`, `shared_preferences`, `image_picker`, `gal`, `share_plus`. QR rendering is done by the app's own `CustomPainter`. Android side: `com.journeyapps:zxing-android-embedded` (scanner).
-
-## License
-MIT. See [LICENSE](LICENSE).
+License: MIT
