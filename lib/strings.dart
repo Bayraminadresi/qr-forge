@@ -9,7 +9,7 @@ class S {
   static String _t(String en, String tr) => lang == AppLang.tr ? tr : en;
 
   static const String appName = 'QR Forge';
-  static const String appVersion = '1.2.1';
+  static const String appVersion = '1.2.2';
   static const String githubUrl = 'https://github.com/Bayraminadresi/qr-forge';
   static const String galleryAlbum = 'QR Forge';
 
@@ -199,6 +199,17 @@ class S {
   static String get tour4Text => _t(
       'Save as PNG, JPG or SVG to your gallery, or share it straight to any app. Your history keeps the codes you made.',
       'PNG, JPG veya SVG olarak galerine kaydet ya da doğrudan bir uygulamaya paylaş. Yaptığın kodlar geçmişte durur.');
+
+  static String get welcomeTitle => _t('Welcome to QR Forge', 'QR Forge\'a hoş geldin');
+  static String get welcomeText =>
+      _t('Make good-looking QR codes in seconds. Choose your language:', 'Saniyeler içinde şık QR kodlar yap. Dilini seç:');
+  static String get privacyText => _t(
+      'QR Forge has no internet permission. Your links, Wi-Fi passwords and history stay on your phone.',
+      'QR Forge\'un internet izni yok. Linklerin, Wi-Fi şifrelerin ve geçmişin telefonunda kalır.');
+  static String get chipNoInternet => _t('No internet', 'İnternet yok');
+  static String get chipNoAds => _t('No ads', 'Reklam yok');
+  static String get chipNoAccount => _t('No account', 'Hesap yok');
+  static String get chipOpenSource => _t('Open source', 'Açık kaynak');
 
   // Privacy page of the tour
   static String get privacyTitle => _t('Your data stays yours', 'Verilerin sende kalır');

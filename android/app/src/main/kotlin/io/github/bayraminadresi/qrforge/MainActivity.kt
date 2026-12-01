@@ -84,6 +84,18 @@ class MainActivity : FlutterActivity() {
                         @Suppress("DEPRECATION")
                         startActivityForResult(options.createScanIntent(this), SCAN_REQUEST)
                     }
+                    "appIcon" -> {
+                        // The launcher icon as PNG, so the first-run tour shows exactly the home screen icon.
+                        val size = call.argument<Int>("size") ?: 432
+                        val icon = packageManager.getApplicationIcon(packageName)
+                        val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+                        val canvas = android.graphics.Canvas(bmp)
+                        icon.setBounds(0, 0, size, size)
+                        icon.draw(canvas)
+                        val out = java.io.ByteArrayOutputStream()
+                        bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out)
+                        result.success(out.toByteArray())
+                    }
                     "apkPath" -> result.success(applicationInfo.sourceDir)
                     "openUrl" -> {
                         val url = call.argument<String>("url")
