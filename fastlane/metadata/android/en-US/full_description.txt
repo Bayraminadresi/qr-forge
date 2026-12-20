@@ -1,0 +1,22 @@
+Most QR code apps and websites send what you type to their servers, show ads, track you, or put their own redirect link inside your code. QR Forge does none of that.
+
+Create: paste a link, type text, share a link to QR Forge from any app, or make a Wi-Fi QR so guests join by scanning.
+
+Style:
+* 4 patterns and 3 corner styles.
+* Any foreground and background color, with a warning when the contrast is too low to scan.
+* Your own logo in the center and a caption frame such as "Scan me".
+* 4 ready-made templates.
+
+Save and share: PNG or JPG in 512, 1024 or 2048 px, or SVG for print. Save to the gallery or share to other apps. A searchable history of the codes you made.
+
+Scan: read QR codes with the camera, open links, copy text or see a Wi-Fi network's password.
+
+Privacy:
+* No internet permission. Your links and Wi-Fi passwords cannot leave the phone.
+* The code contains exactly what you entered, with no "dynamic QR" redirect server.
+* The only permission is the camera, asked when you first open the scanner.
+* History can be switched off or deleted with one tap.
+* No account, no ads, no analytics, no trackers. Open source (MIT).
+
+English and Turkish; light, dark or system theme.
